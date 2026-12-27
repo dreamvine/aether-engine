@@ -469,7 +469,7 @@ void AmbientEnsembleRack::render (float* mainL, float* mainR,
     float* revPtrs[2] = { sendBufL.data(), sendBufR.data() };
     firmament.process (revPtrs, 2, numSamples, ft);
 
-    const float targetGain = std::pow (10.0f, std::clamp (params.masterGainDb, -24.0f, 12.0f) / 20.0f);
+    const float targetGain = std::pow (10.0f, std::clamp (params.masterGainDb, -24.0f, 12.0f) / 20.0f) * 2.15f;
     const float targetRet = std::clamp (params.firmament.returnLevel, 0.0f, 1.0f);
     const float alpha = 1.0f - std::exp (-1.0f / (0.020f * static_cast<float> (sr)));
 

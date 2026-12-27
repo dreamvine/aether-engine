@@ -10,19 +10,6 @@ constexpr float kPi    = 3.14159265358979323846f;
 constexpr float kTwoPi = 6.28318530717958647692f;
 constexpr float kHalfPi = 1.57079632679489661923f;
 
-inline float softLimitMinus1dB (float x) noexcept
-{
-    // Soft knee limiting cleanly below -1 dBFS (~0.891)
-    constexpr float ceil = 0.891f;
-    constexpr float knee = 0.72f;
-    constexpr float span = ceil - knee;
-    const float ax = std::fabs (x);
-    if (ax <= knee)
-        return x;
-    const float y = knee + span * std::tanh ((ax - knee) / span);
-    return x < 0.0f ? -y : y;
-}
-
 inline float onePoleCoeff (float cutoffHz, double sr) noexcept
 {
     const float fc = std::clamp (cutoffHz, 5.0f, static_cast<float> (sr) * 0.45f);
@@ -141,12 +128,17 @@ void TapeDisintegrationFX::process (float* left, float* right, int numSamples, c
     const float preBoost = std::pow (10.0f, std::clamp (p.preEmphasisDb, 0.0f, 9.0f) / 20.0f) - 1.0f;
     const float deCutScale = 1.0f / (1.0f + preBoost);
 
-    // Gain-compensated saturation: tanh(k*x) / tanh(k), k = 1..4
-    const float kDrive = 1.0f + (std::clamp (p.driveDb, 0.0f, 18.0f) / 18.0f) * 3.0f;
-    const float invTanhK = 1.0f / std::tanh (kDrive);
+    // Passive drive saturation: tanh(k*x) / k has exact unit slope (1.0) at x=0 so it NEVER boosts small signals!
+    const float kDrive = 1.0f + (std::clamp (p.driveDb, 0.0f, 18.0f) / 18.0f) * 2.0f;
+    const float invK = 1.0f / kDrive;
 
     const float lpAlpha = onePoleCoeff (effHighCut, sr);
     const float hpAlpha = onePoleCoeff (effLowCut, sr);
+
+    // Map feedback smoothly so 0.88..0.992 gives lush long loops without runaway on continuous audio
+    // At 1.0 (Freeze), input is gated and loop retains energy with passive decay 0.996
+    const float loopFb = isFrozen ? 0.996f : std::clamp (0.55f + (effFeedback - 0.88f) * (0.37f / 0.12f), 0.55f, 0.92f);
+    const float inputTrim = 0.58f; // -4.7 dB record-head headroom for lush overlapping passes
 
     // Wow & Flutter modulation depths using exact formula A = (2^(c/1200) - 1) / (2*pi*f)
     const float wowHz = std::clamp (p.wowRateHz, 0.15f, 0.8f);
@@ -179,13 +171,13 @@ void TapeDisintegrationFX::process (float* left, float* right, int numSamples, c
         const float inL = left[i];
         const float inR = right[i];
 
-        // 1. Pre-emphasis shelf (+0..9 dB @ 3 kHz) & gain-compensated saturation on input
+        // 1. Pre-emphasis shelf (+0..9 dB @ 3 kHz) & passive soft saturation on input (unit small-signal gain!)
         preLpL += preCoeff * (inL - preLpL);
         preLpR += preCoeff * (inR - preLpR);
-        const float empL = inL + (inL - preLpL) * preBoost;
-        const float empR = inR + (inR - preLpR) * preBoost;
-        const float satInL = isFrozen ? 0.0f : (std::tanh (kDrive * empL) * invTanhK);
-        const float satInR = isFrozen ? 0.0f : (std::tanh (kDrive * empR) * invTanhK);
+        const float empL = inL + (inL - preLpL) * preBoost * 0.5f;
+        const float empR = inR + (inR - preLpR) * preBoost * 0.5f;
+        const float satInL = isFrozen ? 0.0f : (std::tanh (kDrive * empL) * invK * inputTrim);
+        const float satInR = isFrozen ? 0.0f : (std::tanh (kDrive * empR) * invK * inputTrim);
 
         // 2. Smooth delay time + Wow (2 sines + 0.05 Hz walk) + Flutter (+ 30% band-limited noise)
         smoothDelaySamples += delaySmooth * (targetDelaySamples - smoothDelaySamples);
@@ -243,9 +235,9 @@ void TapeDisintegrationFX::process (float* left, float* right, int numSamples, c
         tapL = lpL;
         tapR = lpR;
 
-        // Soft hysteresis/saturation in feedback loop
-        tapL = std::tanh (1.15f * tapL) * (1.0f / std::tanh (1.15f));
-        tapR = std::tanh (1.15f * tapR) * (1.0f / std::tanh (1.15f));
+        // Strictly passive tape saturation inside loop: slope <= 1.0 everywhere so loop NEVER runs away!
+        tapL = std::tanh (tapL);
+        tapR = std::tanh (tapR);
 
         // 4. Oxide Dropout VCA + Permanent 10 ms Wear Map
         const int wearSlot = std::clamp (static_cast<int> (loopFrac * static_cast<double> (kWearSlots)), 0, kWearSlots - 1);
@@ -310,19 +302,19 @@ void TapeDisintegrationFX::process (float* left, float* right, int numSamples, c
         azLpR += azLpAlpha * (azOutR - azLpR);
         tapR = azLpR;
 
-        // 6. Write back into record head with feedback + subtle pink tape hiss
+        // 6. Write back into record head with strictly passive feedback + subtle pink tape hiss
         const float hissL = nextPinkHiss() * hissAmp;
         const float hissR = nextPinkHiss() * hissAmp;
-        float recL = satInL + tapL * effFeedback + hissL;
-        float recR = satInR + tapR * effFeedback + hissR;
+        float recL = satInL + tapL * loopFb + hissL;
+        float recR = satInR + tapR * loopFb + hissR;
         if (! std::isfinite (recL)) recL = 0.0f;
         if (! std::isfinite (recR)) recR = 0.0f;
-        bufL[static_cast<size_t> (writePos)] = softLimitMinus1dB (recL);
-        bufR[static_cast<size_t> (writePos)] = softLimitMinus1dB (recR);
+        bufL[static_cast<size_t> (writePos)] = std::tanh (recL);
+        bufR[static_cast<size_t> (writePos)] = std::tanh (recR);
         if (++writePos >= bufSize) writePos = 0;
 
-        left[i]  = inL * dryGain + tapL * wetGain;
-        right[i] = inR * dryGain + tapR * wetGain;
+        left[i]  = inL * dryGain + tapL * 0.95f * wetGain;
+        right[i] = inR * dryGain + tapR * 0.95f * wetGain;
     }
 }
 
@@ -490,11 +482,11 @@ void ShimmerFX::process (float* left, float* right, int numSamples, const Shimme
     const float rt60 = std::clamp (p.decaySec, 2.0f, 20.0f);
     const float shimFb = std::clamp (p.shimmerFeedback, 0.0f, 0.85f);
 
-    // Precompute per-line feedback gain g_i = 10^(-3 * delay_i / RT60)
+    // Precompute per-line feedback gain g_i = 10^(-3 * delay_i / RT60), strictly bounded for stability
     std::array<float, kLines> lineG {};
     for (int k = 0; k < kLines; ++k) {
         const float dSec = tankBaseMs[static_cast<size_t> (k)] * 0.001f;
-        lineG[static_cast<size_t> (k)] = std::clamp (std::pow (10.0f, -3.0f * dSec / rt60), 0.20f, 0.965f);
+        lineG[static_cast<size_t> (k)] = std::clamp (std::pow (10.0f, -3.0f * dSec / rt60), 0.20f, 0.925f);
     }
 
     // L/R detuned +-5.5 cents pitch ratios
@@ -597,19 +589,19 @@ void ShimmerFX::process (float* left, float* right, int numSamples, const Shimme
             h[k + 4] = (a - b) * 0.35355339f;
         }
 
-        // Write back into FDN lines (even lines get L input, odd lines get R input)
+        // Write back into FDN lines with calibrated 0.22 injection headroom (prevents resonant buildup clipping!)
         for (int k = 0; k < kLines; ++k) {
-            const float inj = ((k & 1) == 0 ? dL : dR) * 0.50f;
+            const float inj = ((k & 1) == 0 ? dL : dR) * 0.22f;
             float next = inj + h[k] * lineG[static_cast<size_t> (k)];
             if (! std::isfinite (next)) next = 0.0f;
-            tankBuf[static_cast<size_t> (k)][static_cast<size_t> (tankWrite[static_cast<size_t> (k)])] = softLimitMinus1dB (next);
+            tankBuf[static_cast<size_t> (k)][static_cast<size_t> (tankWrite[static_cast<size_t> (k)])] = std::tanh (next);
             if (++tankWrite[static_cast<size_t> (k)] >= static_cast<int> (tankBuf[static_cast<size_t> (k)].size()))
                 tankWrite[static_cast<size_t> (k)] = 0;
         }
 
-        // Stereo tank output taps
-        const float wetL = (tOut[0] + tOut[2] - tOut[4] + tOut[6]) * 0.55f;
-        const float wetR = (tOut[1] - tOut[3] + tOut[5] + tOut[7]) * 0.55f;
+        // Stereo tank output taps (normalized 0.42 so lush shimmer wet matches dry RMS cleanly!)
+        const float wetL = (tOut[0] + tOut[2] - tOut[4] + tOut[6]) * 0.42f;
+        const float wetR = (tOut[1] - tOut[3] + tOut[5] + tOut[7]) * 0.42f;
 
         // 5. Shimmer Pitch Shifter feedback loop (+12 st / Dual / +7 / -12, L/R detuned +-5.5c)
         float shL = shiftAL.process (wetL, ratioA * detuneUp);
@@ -619,11 +611,11 @@ void ShimmerFX::process (float* left, float* right, int numSamples, const Shimme
             shR = 0.62f * shR + 0.38f * shiftBR.process (wetR, ratioB * detuneUp);
         }
 
-        // Post-shift anti-ice LP (4..8 kHz) + soft limiter at -1 dBFS (total loop gain strictly < 1)
+        // Post-shift anti-ice LP (4..8 kHz) + strictly sub-unity feedback scaling (zero runaway!)
         postLpL += postLpAlpha * (shL - postLpL);
         postLpR += postLpAlpha * (shR - postLpR);
-        fbStateL = softLimitMinus1dB (postLpL * 0.84f);
-        fbStateR = softLimitMinus1dB (postLpR * 0.84f);
+        fbStateL = std::tanh (postLpL * 0.32f);
+        fbStateR = std::tanh (postLpR * 0.32f);
 
         left[i]  = dryL * dryGain + wetL * duckGain * wetGain;
         right[i] = dryR * dryGain + wetR * duckGain * wetGain;
@@ -723,7 +715,7 @@ void GrainCloudFX::process (float* left, float* right, int numSamples, const Gra
             if (g.phase >= 1.0f) g.active = false;
         }
 
-        const float norm = 0.52f;
+        const float norm = 0.34f;
         left[i]  = inL * dryGain + sumL * norm * wetGain;
         right[i] = inR * dryGain + sumR * norm * wetGain;
     }

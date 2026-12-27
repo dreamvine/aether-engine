@@ -431,12 +431,15 @@ void AmbientGenerativeEngine::tickKankyoLayer (int layer, double nowSec, float a
     const double probScale = 0.25 + 1.25 * static_cast<double> (params.maDensity);
     const double restScale = 2.0 - 1.4 * static_cast<double> (params.maDensity);
 
+    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0 && layer < 3);
+    ++layerCycleCount[static_cast<size_t> (layer)];
+
     if (layer == 0) {
         // L1: Quiet warm environmental bed / single low tone
         const int note = pickSafeNoteInRegister (0, params.registers[0].loNote + 7, params, nowSec);
-        if (note >= 0 && rand01() < 0.78 * arcA * probScale) {
+        if (note >= 0 && (opening || rand01() < 0.78 * arcA * probScale)) {
             const double dur = randRange (9.0, 15.0);
-            scheduleNote (0, note, randInt (28, 46), nowSec, dur);
+            scheduleNote (0, note, randInt (30, 48), nowSec, dur);
             layerLastNote[0] = note;
         }
         nextLayerSec[0] = nowSec + randRange (13.0, 20.0) * restScale;
@@ -445,7 +448,7 @@ void AmbientGenerativeEngine::tickKankyoLayer (int layer, double nowSec, float a
 
     if (layer == 1) {
         // L2: Sparse translucent Rhodes/piano dyad with wide rubato stagger
-        if (rand01() < 0.70 * arcA * probScale) {
+        if (opening || rand01() < 0.70 * arcA * probScale) {
             const int n1 = pickSafeNoteInRegister (1, -1, params, nowSec);
             if (n1 >= 0) {
                 const double dur = randRange (4.2, 7.8);
@@ -465,7 +468,7 @@ void AmbientGenerativeEngine::tickKankyoLayer (int layer, double nowSec, float a
 
     if (layer == 2) {
         // L3: Sparse 2-to-3 note crystalline figure framed by deep Ma (6-14 s silence!)
-        if (rand01() < 0.72 * arcA * probScale) {
+        if (opening || rand01() < 0.72 * arcA * probScale) {
             int cur = pickSafeNoteInRegister (2, layerLastNote[2] + randInt (-3, 4), params, nowSec);
             if (cur >= 0) {
                 const int count = randInt (2, 3);
@@ -504,13 +507,15 @@ void AmbientGenerativeEngine::tickBuddLayer (int layer, double nowSec, float arc
     const double probScale = 0.25 + 1.25 * static_cast<double> (params.maDensity);
     const double restScale = 2.0 - 1.4 * static_cast<double> (params.maDensity);
 
+    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0 && layer < 3);
+
     if (layer == 0) {
         // L1: Deep warm soft pedal root/fifth anchor
         const int target = (layerCycleCount[0] % 3 == 2) ? (params.registers[0].loNote + 7) : (params.registers[0].loNote + 2);
         const int n = pickSafeNoteInRegister (0, target, params, nowSec);
-        if (n >= 0 && rand01() < 0.85 * arcA * probScale) {
+        if (n >= 0 && (opening || rand01() < 0.85 * arcA * probScale)) {
             const double dur = randRange (11.0, 18.0);
-            scheduleNote (0, n, randInt (30, 50), nowSec, dur);
+            scheduleNote (0, n, randInt (32, 50), nowSec, dur);
             layerLastNote[0] = n;
         }
         ++layerCycleCount[0];
@@ -520,7 +525,8 @@ void AmbientGenerativeEngine::tickBuddLayer (int layer, double nowSec, float arc
 
     if (layer == 1) {
         // L2: Asynchronous lush choir/pad cloud (2-3 gentle staggered voices)
-        if (rand01() < 0.80 * arcA * probScale) {
+        ++layerCycleCount[1];
+        if (opening || rand01() < 0.80 * arcA * probScale) {
             const int n1 = pickSafeNoteInRegister (1, -1, params, nowSec);
             if (n1 >= 0) {
                 const double dur = randRange (7.5, 13.5);
