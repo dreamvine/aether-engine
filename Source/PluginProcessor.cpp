@@ -340,7 +340,7 @@ aether_ambient::RackParams AetherAmbientProcessor::snapshotRackParams (
         b.volume       = loadF (c.vol, 0.78f);
         b.pan          = loadF (c.pan, 0.0f);
         b.reverbSend   = loadF (c.send, 0.42f);
-        b.tone         = 0.85f;
+        b.tone         = 0.92f;
         b.orbitArcGain = orbitArcGains[i];
 
         const bool muted = loadF (c.mute, 0.0f) >= 0.5f;
@@ -578,6 +578,7 @@ void AetherAmbientProcessor::loadWorldPreset (int worldIndex, bool pushUndoState
         }
     }
 
+    rack.reset();
     rack.queueWorldPianobooks (idx);
     genEngine.reseed (w.seed);
 }

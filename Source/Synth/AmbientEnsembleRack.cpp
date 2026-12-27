@@ -17,127 +17,127 @@ float softCeiling (float x) noexcept
     return x < 0.0f ? -y : y;
 }
 
-// 12 Curated Non-Dark Ambient World Presets (100% aligned with Ralph's Guide & UX/DSP Blueprint)
+// 12 Radically Distinct, Alive, Non-Dark Ambient Worlds tapping the full Pianobook + 6AM + Jikasei + ModernPad palette!
 const std::array<AmbientWorldPreset, kNumWorldPresets> kWorldPresets {{
-    // 0: Music for Airports (Db maj9 coprime loops, exact Section 4 spec!)
-    { "01 - Airports (Db maj9)", AmbientProfile::Eno, AmbientMood::Calm, 1, OrbitMode::Figure8, 0.52f,
-      0.44f, 0.36f, 0.22f, 0.58f,
+    // 0: Music for Airports (Eno — phasing felt piano & choir tape loops, crisp & immediate!)
+    { "01 - Airports (Tape Loops)", AmbientProfile::Eno, AmbientMood::Calm, 1, OrbitMode::Figure8, 0.36f,
+      0.56f, 0.44f, 0.24f, 0.54f,
       {{
-          { BayEngine::ModernPad, 10, "", 0.76f,  0.00f, 0.34f, 37, 56, false, 0.28f, 6.0f, 0.94f, false, 0.22f, 8.0f, 0.48f, 0, false, 0.25f, 0, true, 5200.0f, 30.0f },
-          { BayEngine::Pianobook, 12, "Micah's Choir", 0.82f, -0.16f, 0.52f, 53, 65, true, 0.36f, 6.0f, 0.94f, false, 0.28f, 9.0f, 0.50f, 0, false, 0.25f, 0, true, 8800.0f, 60.0f },
-          { BayEngine::Pianobook,  7, "Claustrophobic Piano (M149)", 0.82f, 0.16f, 0.54f, 68, 75, true, 0.34f, 5.65f, 0.93f, true, 0.26f, 7.5f, 0.45f, 0, false, 0.20f, 0, true, 11000.0f, 70.0f },
-          { BayEngine::SixAM,      0, "", 0.56f, -0.26f, 0.58f, 72, 92, false, 0.30f, 7.5f, 0.94f, true, 0.42f, 10.0f, 0.55f, 0, true, 0.30f, 0, true, 9200.0f, 140.0f }
-      }}, 1, 0.84f, 0.22f, 0.56f, 0xE10A1979ULL },
+          { BayEngine::ModernPad,  0, "", 0.72f,  0.00f, 0.32f, 37, 56, false, 0.28f, 5.5f, 0.93f, false, 0.22f, 8.0f, 0.45f, 0, false, 0.25f, 0, true,  7800.0f, 30.0f },
+          { BayEngine::Pianobook,  2, "Micah's Choir", 0.84f, -0.22f, 0.50f, 52, 66, true, 0.34f, 6.0f, 0.94f, false, 0.26f, 9.0f, 0.48f, 0, false, 0.25f, 0, true, 13500.0f, 60.0f },
+          { BayEngine::Pianobook,  6, "Claustrophobic Piano (M149)", 0.90f, 0.22f, 0.52f, 64, 79, true, 0.36f, 5.65f, 0.94f, true, 0.30f, 7.5f, 0.48f, 0, false, 0.20f, 0, true, 16500.0f, 70.0f },
+          { BayEngine::SixAM,      8, "", 0.62f, -0.28f, 0.56f, 74, 92, false, 0.30f, 7.5f, 0.94f, true, 0.42f, 10.0f, 0.54f, 0, true, 0.28f, 0, true, 15000.0f, 140.0f }
+      }}, 1, 0.80f, 0.22f, 0.52f, 0xE10A1979ULL },
 
-    // 1: Discreet Two-Tape Drift (Eno 1975 — dual 6s Frippertronics tape loops!)
-    { "02 - Discreet Tape Drift", AmbientProfile::Eno, AmbientMood::Calm, 8, OrbitMode::Circle, 0.60f,
-      0.40f, 0.32f, 0.38f, 0.54f,
+    // 1: Plateaux of Mirror (Harold Budd / Nils Frahm — singing emotional piano + strings + choir shimmer!)
+    { "02 - Plateaux of Mirror (Budd)", AmbientProfile::Budd, AmbientMood::Calm, 5, OrbitMode::Circle, 0.34f,
+      0.58f, 0.46f, 0.18f, 0.64f,
       {{
-          { BayEngine::ModernPad,  3, "", 0.74f,  0.00f, 0.32f, 36, 55, true, 0.38f, 5.65f, 0.95f, false, 0.20f, 8.0f, 0.45f, 0, false, 0.20f, 0, true, 4600.0f, 30.0f },
-          { BayEngine::SixAM,      4, "", 0.78f, -0.22f, 0.44f, 53, 66, true, 0.46f, 6.20f, 0.96f, false, 0.24f, 8.0f, 0.45f, 0, false, 0.20f, 0, true, 7600.0f, 60.0f },
-          { BayEngine::Pianobook,  9, "Winter Piano", 0.78f, 0.22f, 0.48f, 65, 76, true, 0.44f, 5.65f, 0.95f, false, 0.26f, 8.0f, 0.48f, 0, false, 0.22f, 0, true, 8400.0f, 80.0f },
-          { BayEngine::ModernPad,  5, "", 0.54f,  0.00f, 0.56f, 72, 88, false, 0.30f, 7.0f, 0.94f, true, 0.38f, 9.5f, 0.52f, 0, true, 0.32f, 0, true, 7200.0f, 150.0f }
-      }}, 6, 0.80f, 0.18f, 0.52f, 0xD15C1975ULL },
+          { BayEngine::Pianobook,  7, "NFO ISO - Celli Swells", 0.78f, 0.00f, 0.38f, 36, 53, false, 0.24f, 6.0f, 0.93f, false, 0.24f, 9.0f, 0.46f, 0, false, 0.22f, 0, true,  8500.0f, 30.0f },
+          { BayEngine::Pianobook,  2, "Ice Choir - Ice Pack 01", 0.76f, -0.24f, 0.54f, 52, 66, false, 0.26f, 6.5f, 0.94f, true, 0.36f, 11.0f, 0.54f, 0, false, 0.26f, 0, true, 13000.0f, 80.0f },
+          { BayEngine::Pianobook,  6, "Winter Piano", 0.94f, 0.16f, 0.54f, 62, 81, false, 0.28f, 5.0f, 0.92f, true, 0.40f, 9.5f, 0.56f, 0, false, 0.20f, 0, true, 17500.0f, 65.0f },
+          { BayEngine::ModernPad,  5, "", 0.60f, -0.24f, 0.60f, 74, 92, false, 0.24f, 7.0f, 0.93f, true, 0.46f, 12.0f, 0.60f, 1, true, 0.26f, 1, true, 14500.0f, 150.0f }
+      }}, 0, 0.84f, 0.32f, 0.56f, 0xB0DD1980ULL },
 
-    // 2: Nine Post Cards (Hiroshi Yoshimura — sparse Kankyo Ongaku with deep Ma!)
-    { "03 - Nine Post Cards (Kankyo)", AmbientProfile::Kankyo, AmbientMood::Calm, 2, OrbitMode::Pendulum, 0.42f,
-      0.34f, 0.30f, 0.18f, 0.46f,
+    // 2: Nine Post Cards (Hiroshi Yoshimura Kankyo — crisp rolled Rhodes, playful Marimba, bright Spring Chimes!)
+    { "03 - Nine Post Cards (Kankyo)", AmbientProfile::Kankyo, AmbientMood::Bright, 2, OrbitMode::Pendulum, 0.32f,
+      0.62f, 0.44f, 0.12f, 0.48f,
       {{
-          { BayEngine::SixAM,      1, "", 0.62f,  0.00f, 0.28f, 38, 55, false, 0.22f, 4.5f, 0.91f, false, 0.18f, 6.0f, 0.35f, 0, false, 0.20f, 0, true, 4200.0f, 35.0f },
-          { BayEngine::Pianobook,  3, "mRhodes", 0.84f, -0.18f, 0.42f, 53, 66, true, 0.26f, 4.2f, 0.90f, false, 0.22f, 6.5f, 0.38f, 0, false, 0.18f, 0, true, 10500.0f, 70.0f },
-          { BayEngine::Pianobook,  1, "Winter Piano", 0.80f, 0.18f, 0.46f, 67, 79, false, 0.24f, 4.8f, 0.91f, true, 0.20f, 6.0f, 0.35f, 0, false, 0.18f, 0, true, 12000.0f, 80.0f },
-          { BayEngine::Jikasei,    3, "", 0.46f, -0.10f, 0.44f, 72, 88, false, 0.20f, 5.5f, 0.92f, false, 0.24f, 7.0f, 0.40f, 0, true, 0.34f, 0, true, 5400.0f, 160.0f }
-      }}, 4, 0.72f, 0.14f, 0.44f, 0x8A181982ULL },
+          { BayEngine::ModernPad,  3, "", 0.68f,  0.00f, 0.26f, 38, 55, false, 0.20f, 4.5f, 0.90f, false, 0.18f, 6.0f, 0.35f, 0, false, 0.20f, 0, true,  7200.0f, 35.0f },
+          { BayEngine::Pianobook,  6, "mRhodes", 0.88f, -0.24f, 0.42f, 52, 66, true, 0.24f, 4.2f, 0.90f, false, 0.22f, 6.5f, 0.38f, 0, false, 0.18f, 0, true, 16000.0f, 60.0f },
+          { BayEngine::Pianobook,  5, "K4-Marimba", 0.92f, 0.24f, 0.46f, 62, 81, false, 0.22f, 4.8f, 0.91f, true, 0.24f, 6.5f, 0.38f, 0, false, 0.18f, 0, true, 17500.0f, 75.0f },
+          { BayEngine::Pianobook,  8, "03 Half Section Bright", 0.68f, -0.18f, 0.54f, 74, 91, false, 0.20f, 5.5f, 0.92f, true, 0.34f, 8.0f, 0.44f, 0, true, 0.24f, 0, true, 17500.0f, 140.0f }
+      }}, 4, 0.72f, 0.18f, 0.44f, 0x8A181982ULL },
 
-    // 3: Still Way Glass & Ma (Satoshi Ashikawa / Midori Takada airy bells & room tone)
-    { "04 - Still Way (Ma & Glass)", AmbientProfile::Kankyo, AmbientMood::Bright, 7, OrbitMode::DrunkWalk, 0.48f,
-      0.32f, 0.34f, 0.14f, 0.50f,
+    // 3: Rhubarb Cassette Haze (Aphex Twin SAW II / Boards of Canada — warm reel-to-reel piano + CS-80 tape chords!)
+    { "04 - Rhubarb Cassette Haze", AmbientProfile::Budd, AmbientMood::Contemplative, 7, OrbitMode::Pendulum, 0.36f,
+      0.56f, 0.48f, 0.56f, 0.54f,
       {{
-          { BayEngine::Jikasei,   20, "", 0.64f,  0.00f, 0.34f, 38, 55, false, 0.20f, 5.0f, 0.91f, false, 0.20f, 7.0f, 0.40f, 0, false, 0.24f, 0, true, 4800.0f, 40.0f },
-          { BayEngine::Pianobook,  1, "Spring Chimes", 0.74f, -0.22f, 0.52f, 55, 69, false, 0.24f, 5.2f, 0.92f, true, 0.30f, 8.0f, 0.45f, 0, false, 0.24f, 0, true, 12500.0f, 110.0f },
-          { BayEngine::Pianobook,  3, "mRhodes", 0.80f, 0.20f, 0.44f, 67, 79, true, 0.24f, 4.4f, 0.90f, false, 0.22f, 7.0f, 0.40f, 0, false, 0.20f, 0, true, 11500.0f, 80.0f },
-          { BayEngine::SixAM,      8, "", 0.48f, -0.28f, 0.56f, 74, 92, false, 0.22f, 6.0f, 0.92f, true, 0.36f, 9.0f, 0.48f, 0, true, 0.28f, 0, true, 9800.0f, 180.0f }
-      }}, 3, 0.78f, 0.18f, 0.48f, 0x57111982ULL },
+          { BayEngine::SixAM,      7, "", 0.76f,  0.00f, 0.30f, 36, 53, true, 0.40f, 4.5f, 0.93f, false, 0.20f, 8.0f, 0.42f, 0, false, 0.22f, 0, true,  6800.0f, 30.0f },
+          { BayEngine::Pianobook,  6, "LD CS80-Ish", 0.80f, -0.22f, 0.46f, 50, 65, true, 0.46f, 5.2f, 0.94f, false, 0.24f, 8.5f, 0.44f, 0, false, 0.22f, 0, true, 11500.0f, 65.0f },
+          { BayEngine::Pianobook,  6, "Reel to Reel Tape Piano", 0.92f, 0.20f, 0.48f, 62, 79, true, 0.42f, 4.2f, 0.93f, true, 0.26f, 7.5f, 0.44f, 0, false, 0.22f, 0, true, 13500.0f, 75.0f },
+          { BayEngine::Pianobook,  9, "Ash Clouds", 0.64f, -0.24f, 0.52f, 70, 86, true, 0.38f, 6.2f, 0.94f, false, 0.28f, 9.0f, 0.46f, 0, true, 0.30f, 0, true, 11000.0f, 140.0f }
+      }}, 6, 0.78f, 0.18f, 0.50f, 0x5A111994ULL },
 
-    // 4: Plateaux of Mirror (Harold Budd & Eno — soft-pedal piano + Eno/Lanois Shimmer!)
-    { "05 - Plateaux of Mirror (Budd)", AmbientProfile::Budd, AmbientMood::Calm, 5, OrbitMode::Figure8, 0.46f,
-      0.46f, 0.38f, 0.20f, 0.68f,
+    // 4: Blade Runner Rain (Vangelis CS-80 brass swells + Tear in Rain + living Jikasei Washi Rain!)
+    { "05 - Blade Runner Rain (CS-80)", AmbientProfile::Radigue, AmbientMood::Bright, 0, OrbitMode::Figure8, 0.38f,
+      0.56f, 0.52f, 0.26f, 0.68f,
       {{
-          { BayEngine::ModernPad,  0, "", 0.74f,  0.00f, 0.38f, 36, 53, false, 0.24f, 6.0f, 0.93f, false, 0.26f, 9.0f, 0.50f, 0, false, 0.22f, 0, true, 4800.0f, 30.0f },
-          { BayEngine::Pianobook, 12, "Ice Choir - Ice Pack 01", 0.72f, -0.18f, 0.56f, 53, 65, false, 0.26f, 6.5f, 0.94f, true, 0.36f, 11.0f, 0.55f, 0, false, 0.26f, 0, true, 8200.0f, 90.0f },
-          { BayEngine::Pianobook,  7, "Claustrophobic Piano (M149)", 0.86f, 0.14f, 0.56f, 64, 77, false, 0.28f, 5.0f, 0.92f, true, 0.44f, 9.5f, 0.58f, 0, false, 0.20f, 0, true, 10800.0f, 75.0f },
-          { BayEngine::ModernPad,  5, "", 0.56f, -0.24f, 0.62f, 72, 91, false, 0.24f, 7.0f, 0.93f, true, 0.48f, 12.0f, 0.62f, 1, true, 0.28f, 1, true, 8600.0f, 160.0f }
-      }}, 0, 0.86f, 0.34f, 0.60f, 0xB0DD1980ULL },
+          { BayEngine::ModernPad,  6, "", 0.76f,  0.00f, 0.38f, 36, 53, false, 0.24f, 6.0f, 0.93f, false, 0.22f, 10.0f, 0.44f, 3, false, 0.22f, 0, true,  8400.0f, 30.0f },
+          { BayEngine::Pianobook,  0, "K4-VangelsisA", 0.86f, -0.22f, 0.54f, 48, 65, true, 0.30f, 6.5f, 0.94f, true, 0.34f, 11.0f, 0.52f, 0, false, 0.24f, 0, true, 14500.0f, 60.0f },
+          { BayEngine::Pianobook,  8, "K4-TearInRain", 0.88f, 0.22f, 0.56f, 60, 77, false, 0.28f, 6.0f, 0.93f, true, 0.40f, 11.0f, 0.56f, 0, false, 0.22f, 0, true, 15500.0f, 80.0f },
+          { BayEngine::Jikasei,    3, "", 0.74f,  0.00f, 0.58f, 67, 86, false, 0.24f, 7.5f, 0.93f, false, 0.30f, 10.0f, 0.48f, 0, true, 0.36f, 0, true, 14000.0f, 140.0f }
+      }}, 3, 0.86f, 0.28f, 0.60f, 0xB1AD1982ULL },
 
-    // 5: Felt Piano & Apollo Shimmer (Nils Frahm / Eno & Lanois Apollo)
-    { "06 - Felt & Apollo Shimmer", AmbientProfile::Budd, AmbientMood::Bright, 2, OrbitMode::Circle, 0.50f,
-      0.44f, 0.40f, 0.24f, 0.72f,
+    // 5: Kyoto Acoustic Harmonics (Tactile plucked Steel String Guitar Harmonics + Flute/Violin + Glockenspiel!)
+    { "06 - Kyoto Acoustic Harmonics", AmbientProfile::Kankyo, AmbientMood::Calm, 9, OrbitMode::DrunkWalk, 0.34f,
+      0.60f, 0.46f, 0.14f, 0.52f,
       {{
-          { BayEngine::ModernPad,  2, "", 0.76f,  0.00f, 0.42f, 38, 55, false, 0.24f, 6.0f, 0.93f, true, 0.28f, 10.0f, 0.52f, 3, false, 0.24f, 0, true, 4600.0f, 30.0f },
-          { BayEngine::Pianobook,  5, "Flute+violin Sustain", 0.74f, -0.20f, 0.54f, 54, 67, true, 0.28f, 5.5f, 0.93f, true, 0.36f, 10.0f, 0.56f, 0, false, 0.24f, 0, true, 9200.0f, 95.0f },
-          { BayEngine::Pianobook,  9, "Winter Piano", 0.86f, 0.16f, 0.52f, 64, 78, true, 0.30f, 4.8f, 0.92f, true, 0.42f, 9.0f, 0.58f, 0, false, 0.22f, 0, true, 10200.0f, 75.0f },
-          { BayEngine::SixAM,      0, "", 0.54f, -0.26f, 0.64f, 74, 92, false, 0.24f, 6.5f, 0.93f, true, 0.52f, 13.0f, 0.64f, 0, true, 0.34f, 1, true, 8800.0f, 180.0f }
-      }}, 0, 0.88f, 0.40f, 0.62f, 0xA9011983ULL },
+          { BayEngine::Pianobook,  7, "NFO ISO - Celli Swells", 0.72f, 0.00f, 0.34f, 38, 55, false, 0.20f, 5.0f, 0.91f, false, 0.20f, 7.0f, 0.40f, 0, false, 0.24f, 0, true,  8600.0f, 35.0f },
+          { BayEngine::Pianobook,  2, "Flute+violin Sustain", 0.80f, -0.24f, 0.48f, 54, 68, false, 0.24f, 5.2f, 0.92f, true, 0.28f, 8.0f, 0.44f, 0, false, 0.22f, 0, true, 14500.0f, 85.0f },
+          { BayEngine::Pianobook,  5, "MG Steel String Harmonics", 0.96f, 0.20f, 0.50f, 62, 81, true, 0.24f, 4.4f, 0.91f, true, 0.30f, 7.5f, 0.44f, 0, false, 0.20f, 0, true, 17800.0f, 75.0f },
+          { BayEngine::Pianobook,  8, "K4-GlockClock", 0.66f, -0.26f, 0.56f, 74, 92, false, 0.22f, 6.0f, 0.92f, true, 0.36f, 9.0f, 0.48f, 0, true, 0.26f, 0, true, 17500.0f, 160.0f }
+      }}, 3, 0.76f, 0.20f, 0.48f, 0x47070198ULL },
 
-    // 6: Adnos Beating Drone (Eliane Radigue / La Monte Young — pure ratio beating!)
-    { "07 - Adnos Beating Drone", AmbientProfile::Radigue, AmbientMood::Calm, 0, OrbitMode::DrunkWalk, 0.55f,
-      0.42f, 0.28f, 0.22f, 0.64f,
+    // 6: Disintegration Loops (William Basinski — repeating Reel-to-Reel Piano & String loops aging on tape!)
+    { "07 - Disintegration Loops", AmbientProfile::Eno, AmbientMood::Contemplative, 5, OrbitMode::Circle, 0.34f,
+      0.54f, 0.44f, 0.66f, 0.56f,
       {{
-          { BayEngine::ModernPad,  7, "", 0.82f,  0.00f, 0.44f, 36, 53, false, 0.26f, 8.0f, 0.95f, false, 0.24f, 12.0f, 0.48f, 3, false, 0.24f, 0, true, 3600.0f, 25.0f },
-          { BayEngine::SixAM,      2, "", 0.76f, -0.18f, 0.54f, 48, 64, true, 0.32f, 9.0f, 0.96f, true, 0.30f, 12.0f, 0.48f, 0, false, 0.26f, 0, true, 5400.0f, 55.0f },
-          { BayEngine::Pianobook, 12, "Micah's Choir", 0.66f, 0.18f, 0.58f, 60, 74, false, 0.28f, 8.5f, 0.95f, true, 0.38f, 14.0f, 0.52f, 0, true, 0.36f, 0, true, 6400.0f, 100.0f },
-          { BayEngine::Jikasei,   21, "", 0.62f,  0.00f, 0.56f, 67, 84, false, 0.26f, 10.0f, 0.96f, false, 0.30f, 12.0f, 0.46f, 0, true, 0.42f, 0, true, 4800.0f, 120.0f }
-      }}, 1, 0.90f, 0.24f, 0.66f, 0xAD101974ULL },
+          { BayEngine::Pianobook,  7, "NFO ISO - Celli Swells", 0.78f, 0.00f, 0.38f, 36, 53, true, 0.50f, 7.2f, 0.96f, false, 0.22f, 9.0f, 0.42f, 0, false, 0.20f, 0, true,  7400.0f, 40.0f },
+          { BayEngine::Pianobook,  2, "NFO ISO - Viola Swells", 0.82f, -0.22f, 0.48f, 52, 66, true, 0.56f, 6.4f, 0.965f, false, 0.24f, 8.5f, 0.42f, 0, false, 0.20f, 0, true, 11500.0f, 75.0f },
+          { BayEngine::Pianobook,  6, "Reel to Reel Tape Piano", 0.90f, 0.20f, 0.52f, 62, 78, true, 0.54f, 7.8f, 0.965f, true, 0.26f, 9.5f, 0.46f, 0, false, 0.22f, 0, true, 12800.0f, 85.0f },
+          { BayEngine::Pianobook,  2, "RJS Vocal Pads", 0.64f, -0.20f, 0.54f, 70, 86, true, 0.48f, 8.6f, 0.96f, false, 0.28f, 9.0f, 0.44f, 0, true, 0.28f, 0, true, 10800.0f, 130.0f }
+      }}, 6, 0.82f, 0.16f, 0.52f, 0xBA512001ULL },
 
-    // 7: Stars of the Lid Swell (Treated strings, horns, glacial piano)
-    { "08 - Stars of the Lid Swell", AmbientProfile::Radigue, AmbientMood::Contemplative, 9, OrbitMode::Lissajous, 0.56f,
-      0.40f, 0.34f, 0.30f, 0.66f,
+    // 7: Stars of the Lid (Monumental Orchestral Strings, Aleatory Textures & Wind Swells!)
+    { "08 - Stars of the Lid (Strings)", AmbientProfile::Radigue, AmbientMood::Contemplative, 9, OrbitMode::Lissajous, 0.40f,
+      0.56f, 0.44f, 0.28f, 0.68f,
       {{
-          { BayEngine::ModernPad,  7, "", 0.80f,  0.00f, 0.46f, 33, 52, false, 0.26f, 8.5f, 0.95f, false, 0.24f, 11.0f, 0.45f, 3, false, 0.24f, 0, true, 4200.0f, 30.0f },
-          { BayEngine::Pianobook,  5, "Flute+violin Sustain", 0.78f, -0.20f, 0.56f, 52, 66, true, 0.34f, 7.5f, 0.95f, true, 0.36f, 13.0f, 0.52f, 1, false, 0.28f, 0, true, 6800.0f, 70.0f },
-          { BayEngine::Pianobook,  9, "Winter Piano", 0.68f, 0.20f, 0.58f, 64, 76, true, 0.36f, 6.5f, 0.95f, true, 0.32f, 11.0f, 0.50f, 0, false, 0.26f, 0, true, 7600.0f, 90.0f },
-          { BayEngine::SixAM,      9, "", 0.58f, -0.14f, 0.60f, 69, 86, false, 0.28f, 8.0f, 0.95f, true, 0.38f, 12.0f, 0.50f, 0, true, 0.38f, 0, true, 6200.0f, 140.0f }
-      }}, 1, 0.90f, 0.26f, 0.64f, 0x50712007ULL },
+          { BayEngine::Pianobook,  7, "NFO ISO - Celli Swells", 0.84f, 0.00f, 0.46f, 33, 52, false, 0.26f, 8.5f, 0.94f, false, 0.24f, 11.0f, 0.45f, 3, false, 0.24f, 0, true,  7800.0f, 30.0f },
+          { BayEngine::Pianobook,  2, "NFO ISO - Violin Swells", 0.84f, -0.24f, 0.56f, 52, 68, true, 0.30f, 7.5f, 0.94f, true, 0.36f, 13.0f, 0.52f, 1, false, 0.26f, 0, true, 13500.0f, 70.0f },
+          { BayEngine::Pianobook,  2, "Aleatory Strings", 0.82f, 0.24f, 0.58f, 62, 78, true, 0.32f, 6.5f, 0.94f, true, 0.32f, 11.0f, 0.50f, 0, false, 0.26f, 0, true, 14500.0f, 90.0f },
+          { BayEngine::Pianobook,  9, "NFO ISO - Wind Swells", 0.68f, -0.14f, 0.60f, 69, 86, false, 0.28f, 8.0f, 0.94f, true, 0.38f, 12.0f, 0.50f, 0, true, 0.34f, 0, true, 12500.0f, 130.0f }
+      }}, 3, 0.88f, 0.26f, 0.62f, 0x50712007ULL },
 
-    // 8: Disintegration Loops (William Basinski / Grouper — high Tape Age + oxide wear!)
-    { "09 - Disintegration Loops", AmbientProfile::Eno, AmbientMood::Contemplative, 5, OrbitMode::Circle, 0.44f,
-      0.38f, 0.36f, 0.68f, 0.56f,
+    // 8: Homemade Bio-Field (Jikasei household recordings + Ampex Droplets + Shivering Keys!)
+    { "09 - Homemade Bio-Field", AmbientProfile::Eno, AmbientMood::Calm, 2, OrbitMode::DrunkWalk, 0.42f,
+      0.58f, 0.52f, 0.24f, 0.56f,
       {{
-          { BayEngine::ModernPad,  3, "", 0.74f,  0.00f, 0.38f, 36, 53, true, 0.54f, 7.2f, 0.97f, false, 0.22f, 9.0f, 0.42f, 0, false, 0.20f, 0, true, 4200.0f, 45.0f },
-          { BayEngine::Pianobook,  9, "Winter Piano", 0.80f, -0.16f, 0.48f, 53, 66, true, 0.62f, 6.4f, 0.975f, false, 0.24f, 8.5f, 0.42f, 0, false, 0.20f, 0, true, 6400.0f, 80.0f },
-          { BayEngine::Pianobook,  5, "Flute+violin Sustain", 0.74f, 0.18f, 0.52f, 65, 76, true, 0.58f, 8.1f, 0.97f, true, 0.26f, 10.0f, 0.46f, 0, false, 0.22f, 0, true, 6800.0f, 100.0f },
-          { BayEngine::SixAM,      4, "", 0.54f, -0.20f, 0.54f, 70, 86, true, 0.52f, 9.4f, 0.97f, false, 0.28f, 9.0f, 0.44f, 0, true, 0.30f, 0, true, 5200.0f, 140.0f }
-      }}, 6, 0.82f, 0.16f, 0.54f, 0xBA512001ULL },
+          { BayEngine::Jikasei,    0, "", 0.84f,  0.00f, 0.36f, 38, 55, false, 0.24f, 6.0f, 0.93f, false, 0.24f, 8.5f, 0.44f, 0, false, 0.26f, 0, true, 10500.0f, 35.0f },
+          { BayEngine::Jikasei,    2, "", 0.80f, -0.24f, 0.48f, 52, 66, true, 0.30f, 6.5f, 0.93f, false, 0.28f, 9.5f, 0.48f, 0, true, 0.32f, 0, true, 13500.0f, 70.0f },
+          { BayEngine::Pianobook,  6, "Shivering Keys", 0.88f, 0.22f, 0.54f, 62, 78, false, 0.28f, 5.5f, 0.93f, true, 0.36f, 9.5f, 0.52f, 0, false, 0.22f, 0, true, 16500.0f, 80.0f },
+          { BayEngine::Pianobook,  8, "Droplets", 0.74f, -0.24f, 0.56f, 70, 88, false, 0.26f, 7.5f, 0.94f, true, 0.34f, 10.5f, 0.48f, 0, true, 0.36f, 0, true, 16000.0f, 140.0f }
+      }}, 1, 0.82f, 0.24f, 0.54f, 0xB10F1E1DULL },
 
-    // 9: Homemade Bio-Field (Biosphere Substrata / Steve Roden + Jikasei household recordings!)
-    { "10 - Homemade Bio-Field", AmbientProfile::Radigue, AmbientMood::Calm, 2, OrbitMode::DrunkWalk, 0.58f,
-      0.38f, 0.42f, 0.26f, 0.58f,
+    // 9: Neon Tokyo DX & Glass (1980s Yoshimura FM DX E-Piano + Rhodes + Spring Rainfall + 6AM Glass!)
+    { "10 - Neon Tokyo DX & Glass", AmbientProfile::Kankyo, AmbientMood::Bright, 4, OrbitMode::Circle, 0.34f,
+      0.64f, 0.48f, 0.14f, 0.52f,
       {{
-          { BayEngine::Jikasei,    0, "", 0.82f,  0.00f, 0.36f, 38, 55, false, 0.24f, 6.0f, 0.93f, false, 0.24f, 8.5f, 0.44f, 0, false, 0.26f, 0, true, 6200.0f, 35.0f },
-          { BayEngine::Jikasei,   17, "", 0.76f, -0.20f, 0.48f, 52, 66, true, 0.32f, 7.0f, 0.94f, false, 0.28f, 9.5f, 0.48f, 0, true, 0.34f, 0, true, 7800.0f, 75.0f },
-          { BayEngine::Pianobook,  7, "Claustrophobic Piano (M149)", 0.74f, 0.18f, 0.54f, 64, 76, false, 0.28f, 5.5f, 0.93f, true, 0.36f, 9.5f, 0.52f, 0, false, 0.22f, 0, true, 9200.0f, 90.0f },
-          { BayEngine::Jikasei,    3, "", 0.66f, -0.24f, 0.56f, 69, 86, false, 0.26f, 8.0f, 0.94f, true, 0.32f, 11.0f, 0.48f, 0, true, 0.42f, 0, true, 7000.0f, 150.0f }
-      }}, 1, 0.84f, 0.24f, 0.58f, 0xB10F1E1DULL },
+          { BayEngine::SixAM,      1, "", 0.72f,  0.00f, 0.30f, 40, 56, false, 0.20f, 4.5f, 0.91f, false, 0.20f, 7.0f, 0.40f, 0, false, 0.22f, 0, true,  8600.0f, 35.0f },
+          { BayEngine::Pianobook,  6, "KB Rhode Less Traveled", 0.86f, -0.24f, 0.44f, 52, 67, true, 0.24f, 4.8f, 0.91f, false, 0.24f, 7.5f, 0.42f, 0, false, 0.20f, 0, true, 15500.0f, 65.0f },
+          { BayEngine::Pianobook,  5, "KB DX Epiano", 0.92f, 0.24f, 0.48f, 64, 82, false, 0.22f, 4.2f, 0.91f, true, 0.28f, 7.5f, 0.44f, 0, false, 0.20f, 0, true, 17800.0f, 75.0f },
+          { BayEngine::Pianobook,  8, "05 Rainfall", 0.70f, -0.26f, 0.56f, 74, 92, false, 0.22f, 5.5f, 0.92f, true, 0.36f, 9.0f, 0.48f, 0, true, 0.28f, 0, true, 17500.0f, 150.0f }
+      }}, 4, 0.76f, 0.24f, 0.48f, 0x70E70198ULL },
 
-    // 10: Rhubarb Cassette Haze (Aphex Twin SAW II / Boards of Canada warm tape chords)
-    { "11 - Rhubarb Cassette Haze", AmbientProfile::Budd, AmbientMood::Contemplative, 7, OrbitMode::Pendulum, 0.48f,
-      0.42f, 0.38f, 0.54f, 0.58f,
+    // 10: Celtic Hurdy & Ocean (Galician Hurdy-Gurdy + Poseidon's Pull + Flute/Violin Waves + Ice Birds!)
+    { "11 - Celtic Hurdy & Ocean", AmbientProfile::Radigue, AmbientMood::Calm, 2, OrbitMode::DrunkWalk, 0.42f,
+      0.56f, 0.50f, 0.24f, 0.64f,
       {{
-          { BayEngine::SixAM,      7, "", 0.78f,  0.00f, 0.30f, 36, 53, true, 0.42f, 4.5f, 0.94f, false, 0.20f, 8.0f, 0.42f, 0, false, 0.22f, 0, true, 3800.0f, 30.0f },
-          { BayEngine::SixAM,      4, "", 0.82f, -0.18f, 0.46f, 53, 66, true, 0.48f, 5.2f, 0.95f, false, 0.24f, 8.5f, 0.44f, 0, false, 0.22f, 0, true, 6400.0f, 70.0f },
-          { BayEngine::Pianobook,  3, "mRhodes", 0.76f, 0.20f, 0.48f, 65, 76, true, 0.44f, 4.0f, 0.93f, true, 0.24f, 7.5f, 0.44f, 0, false, 0.22f, 0, true, 7400.0f, 85.0f },
-          { BayEngine::Pianobook, 11, "Ash Clouds", 0.60f, -0.24f, 0.54f, 70, 86, true, 0.40f, 6.2f, 0.95f, false, 0.28f, 9.0f, 0.46f, 0, true, 0.34f, 0, true, 5800.0f, 150.0f }
-      }}, 6, 0.80f, 0.18f, 0.54f, 0x5A111994ULL },
+          { BayEngine::Pianobook,  1, "Galician_hurdy-gurdy", 0.82f, 0.00f, 0.44f, 38, 55, false, 0.26f, 7.5f, 0.94f, false, 0.24f, 10.5f, 0.44f, 3, false, 0.24f, 0, true,  9200.0f, 30.0f },
+          { BayEngine::Pianobook,  9, "Poseidon's Pull", 0.84f, -0.22f, 0.54f, 50, 66, true, 0.30f, 8.0f, 0.94f, true, 0.32f, 11.5f, 0.50f, 0, false, 0.26f, 0, true, 13000.0f, 65.0f },
+          { BayEngine::Pianobook,  2, "Flute+violin waves", 0.86f, 0.22f, 0.56f, 62, 78, false, 0.26f, 7.0f, 0.93f, true, 0.36f, 11.0f, 0.52f, 0, false, 0.24f, 0, true, 15500.0f, 90.0f },
+          { BayEngine::Pianobook,  0, "Ice Pack Birds", 0.70f, -0.18f, 0.58f, 72, 90, false, 0.24f, 8.0f, 0.94f, false, 0.32f, 11.0f, 0.48f, 0, true, 0.36f, 0, true, 16500.0f, 150.0f }
+      }}, 1, 0.86f, 0.24f, 0.58f, 0xCE171C00ULL },
 
-    // 11: Orbital Spectral Cloud (Chromaspheres / Space / Granular & Shimmer spatial orbit!)
-    { "12 - Orbital Spectral Cloud", AmbientProfile::Eno, AmbientMood::Bright, 4, OrbitMode::Lissajous, 0.68f,
-      0.44f, 0.48f, 0.18f, 0.72f,
+    // 11: Interstellar Orbital (Soaring Interstellar Organ/Keys + Orion Belt + AirVoice + 6AM Grain Tide!)
+    { "12 - Interstellar Orbital", AmbientProfile::Budd, AmbientMood::Bright, 4, OrbitMode::Lissajous, 0.44f,
+      0.60f, 0.54f, 0.16f, 0.70f,
       {{
-          { BayEngine::ModernPad,  2, "", 0.76f,  0.00f, 0.42f, 38, 55, false, 0.24f, 6.0f, 0.93f, true, 0.28f, 11.0f, 0.52f, 3, true, 0.34f, 2, true, 5600.0f, 30.0f },
-          { BayEngine::SixAM,      3, "", 0.76f, -0.22f, 0.52f, 52, 66, false, 0.28f, 6.5f, 0.94f, true, 0.36f, 11.0f, 0.56f, 0, true, 0.42f, 0, true, 9200.0f, 80.0f },
-          { BayEngine::Pianobook, 12, "Ice Choir - Ice Pack 01", 0.78f, 0.22f, 0.56f, 64, 78, true, 0.30f, 5.8f, 0.94f, true, 0.42f, 12.0f, 0.60f, 1, true, 0.38f, 1, true, 10800.0f, 100.0f },
-          { BayEngine::SixAM,      0, "", 0.60f, -0.28f, 0.62f, 72, 92, false, 0.26f, 7.0f, 0.94f, true, 0.48f, 13.0f, 0.64f, 0, true, 0.46f, 1, true, 11200.0f, 180.0f }
-      }}, 7, 0.88f, 0.38f, 0.64f, 0x02B12026ULL }
+          { BayEngine::Pianobook,  7, "PD Orion Belt", 0.82f, 0.00f, 0.42f, 38, 55, false, 0.24f, 6.0f, 0.93f, true, 0.28f, 11.0f, 0.50f, 3, true, 0.28f, 2, true,  9800.0f, 30.0f },
+          { BayEngine::Pianobook,  2, "K4-AirVoice", 0.82f, -0.24f, 0.54f, 52, 67, false, 0.28f, 6.5f, 0.94f, true, 0.38f, 11.0f, 0.56f, 0, true, 0.34f, 0, true, 15500.0f, 80.0f },
+          { BayEngine::Pianobook,  6, "KB Interstellar On A Budget", 0.90f, 0.24f, 0.56f, 62, 80, true, 0.28f, 5.8f, 0.93f, true, 0.42f, 12.0f, 0.58f, 1, true, 0.32f, 1, true, 17500.0f, 90.0f },
+          { BayEngine::SixAM,      3, "", 0.66f, -0.28f, 0.62f, 74, 92, false, 0.26f, 7.0f, 0.94f, true, 0.48f, 13.0f, 0.62f, 0, true, 0.40f, 1, true, 16500.0f, 160.0f }
+      }}, 7, 0.86f, 0.36f, 0.62f, 0x02B12026ULL }
 }};
 
 } // namespace
@@ -150,10 +150,10 @@ const AmbientWorldPreset& getWorldPreset (int index) noexcept
 int defaultWorldIndexForProfile (AmbientProfile profile) noexcept
 {
     switch (profile) {
-        case AmbientProfile::Eno:     return 0; // Airports (Db maj9)
-        case AmbientProfile::Kankyo:  return 2; // Nine Post Cards (Kankyo)
-        case AmbientProfile::Budd:    return 4; // Plateaux of Mirror (Budd)
-        case AmbientProfile::Radigue: return 6; // Adnos Beating Drone
+        case AmbientProfile::Eno:     return 0; // 01 - Airports (Tape Loops)
+        case AmbientProfile::Kankyo:  return 2; // 03 - Nine Post Cards (Kankyo)
+        case AmbientProfile::Budd:    return 1; // 02 - Plateaux of Mirror (Budd)
+        case AmbientProfile::Radigue: return 4; // 05 - Blade Runner Rain (CS-80)
     }
     return 0;
 }
@@ -269,6 +269,12 @@ void AmbientEnsembleRack::queueWorldPianobooks (int worldIndex)
         for (int i = 0; i < 4; ++i) {
             const auto& sl = w.layers[static_cast<size_t> (i)];
             if (sl.engine == BayEngine::Pianobook && sl.pianobookHint[0] != '\0') {
+                // If switching to a different Pianobook instrument, clear stale instrument immediately
+                if (! loadedNames[static_cast<size_t> (i)].containsIgnoreCase (sl.pianobookHint)) {
+                    bays[static_cast<size_t> (i)].publishPianobookInstrument ({});
+                    loadedNames[static_cast<size_t> (i)] = {};
+                    loadedPaths[static_cast<size_t> (i)] = {};
+                }
                 loadQueue.erase (std::remove_if (loadQueue.begin(), loadQueue.end(),
                                                  [i] (const LoadRequest& r) { return r.bay == i; }),
                                  loadQueue.end());
@@ -469,7 +475,7 @@ void AmbientEnsembleRack::render (float* mainL, float* mainR,
     float* revPtrs[2] = { sendBufL.data(), sendBufR.data() };
     firmament.process (revPtrs, 2, numSamples, ft);
 
-    const float targetGain = std::pow (10.0f, std::clamp (params.masterGainDb, -24.0f, 12.0f) / 20.0f) * 2.15f;
+    const float targetGain = std::pow (10.0f, std::clamp (params.masterGainDb, -24.0f, 12.0f) / 20.0f) * 1.18f;
     const float targetRet = std::clamp (params.firmament.returnLevel, 0.0f, 1.0f);
     const float alpha = 1.0f - std::exp (-1.0f / (0.020f * static_cast<float> (sr)));
 

@@ -64,10 +64,10 @@ void InstrumentBay::render (float* outL, float* outR, float* sendL, float* sendR
         return;
     }
 
-    // If Pianobook is selected but still loading (or T7 unplugged), fall back seamlessly to Modern Pad!
+    // If Pianobook is selected but still decoding (or T7 unplugged), fall back seamlessly to matched 6AM voice!
     BayEngine activeEng = p.engine;
     if (activeEng == BayEngine::Pianobook && ! hasLoadedPianobook())
-        activeEng = BayEngine::ModernPad;
+        activeEng = BayEngine::SixAM;
 
     if (activeEng != lastEngine) {
         if (lastEngine == BayEngine::Pianobook) pianobook.reset();

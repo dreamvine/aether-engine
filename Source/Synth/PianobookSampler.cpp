@@ -776,7 +776,7 @@ void PianobookSamplerEngine::render (float* outL, float* outR, const juce::MidiB
             if (std::fabs (v.ic1R) < 1.0e-20f) v.ic1R = 0.0f;
             if (std::fabs (v.ic2R) < 1.0e-20f) v.ic2R = 0.0f;
 
-            const float velCurve = 0.32f + 0.68f * (v.velocity * v.velocity);
+            const float velCurve = 0.48f + 0.52f * v.velocity;
             const float gain = v.env * velCurve * z.gain * inst->autoNormGain * smoothExpr * 0.68f;
             sumL += v2L * gain * z.panL;
             sumR += v2R * gain * z.panR;

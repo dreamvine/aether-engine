@@ -11,19 +11,19 @@
 
 namespace aether_ambient {
 
-// 4 Core Generative Ambient Profiles from Section 4 of the Blueprint
+// 4 Core Generative Ambient Profiles
 enum class AmbientProfile : int {
-    Eno     = 0, // Coprime tape loops (23.5 / 25.9 / 29.9 / 31.8 s), Music for Airports / Discreet Music
-    Kankyo  = 1, // Japanese environmental music (Yoshimura / Ashikawa), deep Ma stillness
-    Budd    = 2, // Soft-pedal yearning piano + shimmer (Harold Budd / Nils Frahm / The Pearl)
-    Radigue = 3  // Near-static just-intonation beating drones + field swells (Radigue / Stars of the Lid / Roden)
+    Eno     = 0, // Phasing coprime tape-loop motifs (Airports / Discreet / Disintegration)
+    Kankyo  = 1, // Tactile Japanese melodic minimalism (Yoshimura / Takada / Sakamoto)
+    Budd    = 2, // Emotional chord progressions & singing melodies (Budd / Frahm / Rhubarb)
+    Radigue = 3  // Cinematic orchestral swells, brass/strings & living field soundscapes
 };
 
 // 3 Non-dark Musical Mood Filters (zero dark/unsettling horror)
 enum class AmbientMood : int {
-    Calm          = 0, // Warm consonant maj7/add9 / pentatonic
-    Bright        = 1, // Open Lydian / airy major
-    Contemplative = 2  // Bittersweet Dorian / suspended minor-9th
+    Calm          = 0, // Warm consonant maj9 / add9 / lush modal
+    Bright        = 1, // Open Lydian / airy major 13
+    Contemplative = 2  // Bittersweet Dorian / cinematic suspended minor-9th
 };
 
 enum class OrbitMode : int {
@@ -36,7 +36,7 @@ enum class OrbitMode : int {
 };
 
 enum class ArcMode : int {
-    AutoArc = 0, // Intro -> Bloom -> Drift -> Decay over arcMinutes (3..60 min)
+    AutoArc = 0, // Intro -> Bloom -> Drift -> Decay over arcMinutes (immediate presence, gentle evolution!)
     Endless = 1, // Continuous installation loop oscillating gently in Bloom/Drift
     DayMode = 2, // Reflection-inspired wall-clock circadian density curve
     Manual  = 3  // User scrubs arcProgress directly (0..1)
@@ -57,32 +57,32 @@ struct LayerRegister {
 struct GenerativeParams {
     AmbientProfile profile = AmbientProfile::Eno;
     AmbientMood    mood    = AmbientMood::Calm;
-    int rootPc             = 1;     // 0=C, 1=Db (Music for Airports default!), ..., 11=B
+    int rootPc             = 1;     // 0=C, 1=Db, ..., 11=B
     bool freeRun           = false; // true = generate continuously even when DAW transport stopped
-    bool usePrimeLoops     = false; // false = 23.5/25.9/29.9/31.8 s; true = 17.3/22.9/29.3/37.9 s
+    bool usePrimeLoops     = false; // alternate prime-ratio tape loop timings
 
     // 5 Master Macros (0..1)
-    float maDensity     = 0.45f; // Note prob x0.25..1.5, rests x2.0..0.6 (higher = denser, lower = more Ma)
-    float drift         = 0.42f; // Orbit speed, pool rotation, humanize x0.5..2
+    float maDensity     = 0.56f; // Note density & phrasing activity (lower = more spacious Ma, higher = richer)
+    float drift         = 0.45f; // Harmonic pace, orbit speed, humanize & expressive drift
     float tapeAge       = 0.25f; // Passed to Tape FX + subtle analog pitch drift
     float spaceShimmer  = 0.55f; // Passed to Shimmer & Firmament
-    float manualArc     = 0.25f; // 0..1 when ArcMode::Manual
+    float manualArc     = 0.35f; // 0..1 when ArcMode::Manual
 
     ArcMode arcMode     = ArcMode::AutoArc;
     float arcMinutes    = 12.0f; // 3..60 min (default 12 min)
 
     OrbitMode orbitMode = OrbitMode::Figure8;
-    float orbitDepth    = 0.58f; // 0 = unity on all 4 corners, 1 = full sqrt(w_i) corner morph
+    float orbitDepth    = 0.42f; // 0 = unity on all 4 corners, 1 = full sqrt(w_i) corner morph
     bool manualOrbit    = false; // true while user is dragging node directly on canvas
     float manualOrbitX  = 0.5f;
     float manualOrbitY  = 0.5f;
 
     std::array<bool, 4> layerEnabled {{ true, true, true, true }};
     std::array<LayerRegister, 4> registers {{
-        { 37, 56 }, // L1 Db2-Ab3
-        { 53, 65 }, // L2 F3-F4
-        { 68, 75 }, // L3 Ab4-Eb5
-        { 72, 92 }  // L4 C5-Ab6
+        { 37, 56 }, // L1 Bass/Bed
+        { 50, 66 }, // L2 Harmony
+        { 62, 79 }, // L3 Motif/Voice
+        { 72, 91 }  // L4 Halo/Air
     }};
 };
 
@@ -91,7 +91,7 @@ struct GenerativeTelemetry {
     std::atomic<float> orbitX         { 0.5f };
     std::atomic<float> orbitY         { 0.5f };
     std::atomic<float> arcProgress    { 0.0f };
-    std::atomic<float> arcDensity     { 0.45f };
+    std::atomic<float> arcDensity     { 0.65f };
     std::atomic<int>   arcStage       { 0 };
     std::atomic<float> tapeAgeBonus   { 0.0f };
     std::atomic<uint64_t> activeSeed  { 0xE10A1979ULL };
@@ -120,7 +120,7 @@ private:
 };
 
 //==============================================================================
-// Authentic Ambient Generative Engine (Free-Seconds Clock, 4 Profiles, Arc, Orbit)
+// Expressive 4-Profile Ambient Generative Engine
 //==============================================================================
 class AmbientGenerativeEngine {
 public:
@@ -135,8 +135,6 @@ public:
     DrawnOrbitPath& getDrawnOrbit() noexcept { return drawnOrbit; }
     const DrawnOrbitPath& getDrawnOrbit() const noexcept { return drawnOrbit; }
 
-    // Generates per-layer MIDI buffers (channels 1..4), computes smooth per-layer corner+arc gains,
-    // and mirrors events into rolling MIDI capture + optional live CoreMIDI router FIFO!
     void processBlock (std::array<juce::MidiBuffer, 4>& outPartMidi,
                        std::array<float, 4>& outLayerMixGain,
                        const juce::MidiBuffer& incomingHostMidi,
@@ -165,7 +163,16 @@ private:
         uint8_t d2 = 0;
     };
 
-    static constexpr int kMaxPending = 128;
+    // Stored musical phrase for authentic Eno/Basinski repeating & phasing tape loops
+    struct TapeLoopMotif {
+        int count = 0;
+        std::array<int, 4> degrees {{ 0, 2, 4, 3 }};     // Index into active chord/scale
+        std::array<double, 4> offsets {{ 0.0, 1.2, 2.6, 4.1 }};
+        std::array<double, 4> durs {{ 2.8, 2.4, 3.2, 3.6 }};
+        std::array<int, 4> vels {{ 68, 60, 74, 58 }};
+    };
+
+    static constexpr int kMaxPending = 192;
     static constexpr int kMaxActive  = 64;
 
     uint64_t nextRand64() noexcept;
@@ -174,10 +181,15 @@ private:
     double randGaussian() noexcept;
     int randInt (int lo, int hi) noexcept;
 
-    void rebuildPitchPool (const GenerativeParams& params) noexcept;
-    void mutatePitchPool (const GenerativeParams& params) noexcept;
+    void rebuildHarmony (const GenerativeParams& params) noexcept;
+    void advanceChordProgression (double nowSec, const GenerativeParams& params) noexcept;
+    void buildEnoMotifs() noexcept;
     bool violatesHarmonyGuard (int candidateNote, int layer, double nowSec) const noexcept;
-    int pickSafeNoteInRegister (int layer, int preferredPitch, const GenerativeParams& params, double nowSec) noexcept;
+    int pickNoteFromPool (int layer, const int* pool, int poolLen, int preferredPitch,
+                          const GenerativeParams& params, double nowSec) noexcept;
+    int pickChordNote (int layer, int preferredPitch, const GenerativeParams& params, double nowSec) noexcept;
+    int pickScaleNote (int layer, int preferredPitch, const GenerativeParams& params, double nowSec) noexcept;
+    int pickBassRoot (int layer, const GenerativeParams& params) const noexcept;
     void scheduleNote (int layer, int note, int velocity, double onTimeSec, double durationSec) noexcept;
     void scheduleCC (int layer, int ccNum, int ccVal, double timeSec) noexcept;
     void schedulePitchBend (int layer, int pb14, double timeSec) noexcept;
@@ -199,38 +211,42 @@ private:
     uint64_t rngState = 0xE10A19792026ULL;
     uint64_t currentSeed = 0xE10A1979ULL;
 
-    // Active pitch pool (up to 7 pitch classes in 0..11)
-    std::array<int, 7> pitchPool {{ 1, 5, 8, 0, 3, 1, 8 }};
-    int pitchPoolSize = 5;
+    // Living harmonic progression state (active chord + parent scale)
+    std::array<int, 7> scalePool {{ 1, 3, 5, 6, 8, 10, 0 }};
+    int scalePoolSize = 7;
+    std::array<int, 5> activeChord {{ 1, 5, 8, 0, 3 }};
+    int activeChordSize = 5;
+    int chordRootPc = 1;
+    int chordStepIndex = 0;
+    double nextChordSec = 10.0;
+
     int lastProfile = -1;
     int lastMood = -1;
     int lastRootPc = -1;
 
-    // Semitone clash limiter (C/Db max once per 60 s per Section 4!)
     double lastSemitoneClashSec = -120.0;
 
-    // Per-layer scheduling clocks & state
-    std::array<double, 4> nextLayerSec {{ 0.2, 2.4, 5.8, 9.2 }};
+    // Per-layer scheduling clocks & state (starts IMMEDIATELY!)
+    std::array<double, 4> nextLayerSec {{ 0.02, 0.18, 0.50, 1.25 }};
     std::array<int, 4>    layerCycleCount {{ 0, 0, 0, 0 }};
     std::array<int, 4>    layerLastNote {{ 49, 60, 72, 80 }};
-    std::array<int, 4>    layerNoteChoice {{ 0, 1, 2, 3 }};
+    std::array<TapeLoopMotif, 4> enoMotifs {};
 
-    // Budd lyrical phrase state (3-5 slow singing notes with generous rest)
+    // Lyrical phrase state (Budd & Kankyo singing contours)
     int buddPhraseRemaining = 0;
     int buddLastMotifNote = 70;
     int buddContourDir = 1;
 
-    // Continuous CC1 / CC11 / CC74 & Radigue beating pitch-bend clocks
+    // Continuous CC1 / CC11 / CC74 & expressive pitch drift clocks
     double nextCcSec = 0.0;
     std::array<double, 4> ccPhases {{ 0.0, 1.7, 3.4, 5.1 }};
 
     // Orbit engine state
     double orbitPhase = 0.0;
     float drunkX = 0.5f, drunkY = 0.5f;
-    float drunkVx = 0.012f, drunkVy = -0.009f;
+    float drunkVx = 0.014f, drunkVy = -0.011f;
     DrawnOrbitPath drawnOrbit;
 
-    // Queues & active notes
     std::array<PendingEvent, kMaxPending> pending {};
     std::array<ActiveNote, kMaxActive> activeNotes {};
     std::atomic<bool> panicPending { false };

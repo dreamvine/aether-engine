@@ -33,6 +33,140 @@ inline float smoothStep (float edge0, float edge1, float x) noexcept
     return t * t * (3.0f - 2.0f * t);
 }
 
+// Curated emotional, non-dark chord progressions per (Profile, Mood)
+// Each chord: { rootOffsetSemis, iv1, iv2, iv3, iv4 } relative to chord root
+struct ChordDef {
+    int rootOff;
+    int tones[4]; // +root gives 5 chord tones
+};
+
+// Eno: floating Airports / Discreet / Basinski harmonic drift
+constexpr ChordDef kEnoCalm[4] = {
+    { 0, { 4, 7, 11, 2 } }, // I maj9
+    { 5, { 4, 7, 11, 2 } }, // IV maj9
+    { 9, { 3, 7, 10, 2 } }, // vi9
+    { 7, { 5, 7, 10, 2 } }  // V9sus4
+};
+constexpr ChordDef kEnoBright[4] = {
+    { 0, { 4, 7, 11, 6 } }, // I maj7(#11)
+    { 2, { 4, 7, 9,  2 } }, // II add9 (Lydian lift!)
+    { 9, { 3, 7, 10, 2 } }, // vi9
+    { 7, { 4, 7, 11, 2 } }  // V maj9
+};
+constexpr ChordDef kEnoContemp[4] = {
+    { 0, { 3, 7, 10, 2 } }, // i9
+    { 8, { 4, 7, 11, 2 } }, // bVI maj9
+    { 3, { 4, 7, 11, 2 } }, // bIII maj9
+    { 5, { 3, 7, 10, 2 } }  // iv9
+};
+
+// Kankyo: luminous Japanese city-ambient / Yoshimura / Sakamoto color chords
+constexpr ChordDef kKankyoCalm[6] = {
+    { 0, { 4, 7, 11, 2 } }, // I maj9
+    { 2, { 5, 7, 10, 2 } }, // II9sus4
+    { 4, { 3, 7, 10, 2 } }, // iii9
+    { 5, { 4, 7, 9, 11 } }, // IV maj13
+    { 9, { 3, 7, 10, 5 } }, // vi11
+    { 7, { 4, 7, 9,  2 } }  // V6/9
+};
+constexpr ChordDef kKankyoBright[6] = {
+    { 0, { 4, 7, 9,  2 } }, // I 6/9
+    { 7, { 4, 7, 11, 2 } }, // V maj9
+    { 5, { 4, 7, 11, 6 } }, // IV maj7(#11)
+    { 4, { 3, 7, 10, 2 } }, // iii9
+    { 2, { 3, 7, 10, 5 } }, // ii11
+    { 7, { 5, 7, 9,  2 } }  // V13sus4
+};
+constexpr ChordDef kKankyoContemp[6] = {
+    { 0, { 3, 7, 10, 5 } }, // i11
+    { 5, { 4, 7, 9,  2 } }, // IV6/9 (Dorian!)
+    { 10,{ 4, 7, 11, 2 } }, // bVII maj9
+    { 7, { 3, 7, 10, 2 } }, // v9
+    { 3, { 4, 7, 11, 2 } }, // bIII maj9
+    { 2, { 5, 7, 10, 2 } }  // ii9sus4
+};
+
+// Budd: aching emotional songwriter progressions (Plateaux / Nils Frahm / Aphex Rhubarb)
+constexpr ChordDef kBuddCalm[6] = {
+    { 0, { 4, 7, 2, 11 } }, // I add9/maj7
+    { 7, { 4, 7, 2,  9 } }, // V add9
+    { 9, { 3, 7, 10, 2 } }, // vi9
+    { 5, { 4, 7, 11, 2 } }, // IV maj9
+    { 2, { 3, 7, 10, 2 } }, // ii9
+    { 7, { 5, 7, 2, 10 } }  // V9sus4
+};
+constexpr ChordDef kBuddBright[6] = {
+    { 0, { 4, 7, 11, 2 } }, // I maj9
+    { 5, { 4, 7, 11, 6 } }, // IV Lydian
+    { 9, { 3, 7, 10, 2 } }, // vi9
+    { 4, { 3, 7, 10, 2 } }, // iii9
+    { 5, { 4, 7, 9,  2 } }, // IV 6/9
+    { 7, { 4, 7, 2,  9 } }  // V 6/9
+};
+constexpr ChordDef kBuddContemp[6] = {
+    { 0, { 3, 7, 10, 2 } }, // i9
+    { 10,{ 4, 7, 2,  9 } }, // bVII add9
+    { 8, { 4, 7, 11, 2 } }, // bVI maj9
+    { 3, { 4, 7, 2, 11 } }, // bIII maj9
+    { 5, { 3, 7, 10, 2 } }, // iv9
+    { 7, { 5, 7, 10, 2 } }  // v9sus4
+};
+
+// Radigue / Cinematic Swell: grand modal orchestral shifts (Blade Runner / Stars of the Lid / Ocean)
+constexpr ChordDef kRadigueCalm[4] = {
+    { 0, { 7, 2, 4, 11 } }, // I5(add9)
+    { 10,{ 7, 2, 4,  9 } }, // bVII sus2/6
+    { 5, { 7, 2, 4, 11 } }, // IV maj9
+    { 2, { 5, 7, 10, 2 } }  // ii11sus
+};
+constexpr ChordDef kRadigueBright[4] = {
+    { 0, { 4, 7, 11, 6 } }, // I Lydian
+    { 2, { 4, 7, 9,  2 } }, // II add9
+    { 7, { 4, 7, 11, 2 } }, // V maj9
+    { 5, { 4, 7, 11, 6 } }  // IV Lydian
+};
+constexpr ChordDef kRadigueContemp[4] = {
+    { 0, { 3, 7, 2, 10 } }, // i9
+    { 8, { 4, 7, 11, 2 } }, // bVI maj9
+    { 5, { 3, 7, 10, 2 } }, // iv9
+    { 10,{ 4, 7, 2,  9 } }  // bVII add9
+};
+
+const ChordDef& getChordForStep (AmbientProfile prof, AmbientMood mood, int step) noexcept
+{
+    switch (prof) {
+        case AmbientProfile::Eno:
+            if (mood == AmbientMood::Bright)        return kEnoBright[step % 4];
+            if (mood == AmbientMood::Contemplative) return kEnoContemp[step % 4];
+            return kEnoCalm[step % 4];
+        case AmbientProfile::Kankyo:
+            if (mood == AmbientMood::Bright)        return kKankyoBright[step % 6];
+            if (mood == AmbientMood::Contemplative) return kKankyoContemp[step % 6];
+            return kKankyoCalm[step % 6];
+        case AmbientProfile::Budd:
+            if (mood == AmbientMood::Bright)        return kBuddBright[step % 6];
+            if (mood == AmbientMood::Contemplative) return kBuddContemp[step % 6];
+            return kBuddCalm[step % 6];
+        case AmbientProfile::Radigue:
+            if (mood == AmbientMood::Bright)        return kRadigueBright[step % 4];
+            if (mood == AmbientMood::Contemplative) return kRadigueContemp[step % 4];
+            return kRadigueCalm[step % 4];
+    }
+    return kEnoCalm[step % 4];
+}
+
+double chordDurationForProfile (AmbientProfile prof, float drift) noexcept
+{
+    const double speedScale = std::clamp (1.28 - 0.56 * static_cast<double> (drift), 0.65, 1.35);
+    switch (prof) {
+        case AmbientProfile::Eno:     return 12.0 * speedScale;
+        case AmbientProfile::Kankyo:  return  8.5 * speedScale;
+        case AmbientProfile::Budd:    return  9.5 * speedScale;
+        case AmbientProfile::Radigue: return 14.0 * speedScale;
+    }
+    return 10.0 * speedScale;
+}
+
 } // namespace
 
 //==============================================================================
@@ -95,9 +229,11 @@ void AmbientGenerativeEngine::resetPlayback() noexcept
     wasRunning = false;
     lastSemitoneClashSec = -120.0;
     buddPhraseRemaining = 0;
+    chordStepIndex = 0;
+    nextChordSec = 9.0;
     nextCcSec = 0.0;
-    // Gentle staggered opening so L1 breathes right away, followed by L2, L3, L4
-    nextLayerSec = {{ 0.12, 1.8, 4.2, 7.6 }};
+    // IMMEDIATE lush ensemble opening: L1 at 20 ms, L2 at 180 ms, L3 at 500 ms, L4 at 1.25 s!
+    nextLayerSec = {{ 0.02, 0.18, 0.50, 1.25 }};
     layerCycleCount.fill (0);
     for (auto& e : pending) e.used = false;
     for (auto& a : activeNotes) a.active = false;
@@ -107,9 +243,8 @@ void AmbientGenerativeEngine::reseed (uint64_t newSeed) noexcept
 {
     currentSeed = (newSeed == 0) ? 0xE10A1979ULL : newSeed;
     rngState = currentSeed ^ 0x9E3779B97F4A7C15ULL;
-    for (int i = 0; i < 4; ++i)
-        layerNoteChoice[static_cast<size_t> (i)] = randInt (0, 6);
-    lastProfile = -1; // Force fresh pitch pool rebuild
+    lastProfile = -1; // Force fresh harmony & motifs rebuild
+    buildEnoMotifs();
     resetPlayback();
 }
 
@@ -144,144 +279,129 @@ int AmbientGenerativeEngine::randInt (int lo, int hi) noexcept
     return lo + static_cast<int> (nextRand64() % static_cast<uint64_t> (hi - lo + 1));
 }
 
-void AmbientGenerativeEngine::rebuildPitchPool (const GenerativeParams& params) noexcept
+void AmbientGenerativeEngine::buildEnoMotifs() noexcept
+{
+    // Create distinct, memorable repeating tape-loop cells for L2 and L3 (seeded per world!)
+    for (int l = 0; l < 4; ++l) {
+        auto& m = enoMotifs[static_cast<size_t> (l)];
+        if (l == 1) {
+            // L2: 2-note warm harmonic interval or suspension cell
+            m.count = 2;
+            m.degrees = {{ randInt (0, 2), randInt (2, 4), 1, 3 }};
+            m.offsets = {{ 0.0, randRange (0.08, 0.35), 2.5, 4.0 }};
+            m.durs    = {{ randRange (4.2, 5.8), randRange (3.8, 5.4), 3.0, 3.0 }};
+            m.vels    = {{ randInt (58, 72), randInt (52, 66), 55, 55 }};
+        } else if (l == 2) {
+            // L3: 3-to-4 note signature repeating tape-loop melody (Airports / Disintegration!)
+            m.count = randInt (3, 4);
+            double t = 0.0;
+            for (int k = 0; k < m.count; ++k) {
+                m.degrees[static_cast<size_t> (k)] = (k == 0) ? randInt (0, 2) : randInt (0, 4);
+                m.offsets[static_cast<size_t> (k)] = t;
+                m.durs[static_cast<size_t> (k)]    = randRange (1.6, 3.0);
+                m.vels[static_cast<size_t> (k)]    = std::clamp (72 - k * 5 + randInt (-4, 6), 52, 84);
+                t += randRange (0.75, 1.55);
+            }
+        } else {
+            m.count = 1;
+            m.degrees = {{ 0, 2, 4, 1 }};
+            m.offsets = {{ 0.0, 1.0, 2.0, 3.0 }};
+            m.durs    = {{ 6.5, 4.0, 4.0, 4.0 }};
+            m.vels    = {{ 64, 56, 56, 56 }};
+        }
+    }
+}
+
+void AmbientGenerativeEngine::rebuildHarmony (const GenerativeParams& params) noexcept
 {
     const int r = mod12 (params.rootPc);
     lastProfile = static_cast<int> (params.profile);
     lastMood    = static_cast<int> (params.mood);
     lastRootPc  = r;
 
-    auto setIntervals = [&] (std::initializer_list<int> ivs) {
-        pitchPoolSize = 0;
-        for (int iv : ivs) {
-            if (pitchPoolSize < 7)
-                pitchPool[static_cast<size_t> (pitchPoolSize++)] = mod12 (r + iv);
-        }
+    auto setScale = [&] (std::initializer_list<int> ivs) {
+        scalePoolSize = 0;
+        for (int iv : ivs)
+            if (scalePoolSize < 7)
+                scalePool[static_cast<size_t> (scalePoolSize++)] = mod12 (r + iv);
     };
 
-    switch (params.profile) {
-        case AmbientProfile::Eno:
-            // Section 4: Music for Airports 2/1 = maj7(add9) {0, 4, 7, 11, 2} (in Db: Db, F, Ab, C, Eb)
-            if (params.mood == AmbientMood::Bright)
-                setIntervals ({ 0, 2, 4, 6, 7, 11 });      // Lydian maj9
-            else if (params.mood == AmbientMood::Contemplative)
-                setIntervals ({ 0, 2, 3, 7, 10 });         // Warm minor9 pentatonic
-            else
-                setIntervals ({ 0, 4, 7, 11, 2 });         // Exact Music for Airports maj7(add9)!
-            break;
+    if (params.mood == AmbientMood::Bright)
+        setScale ({ 0, 2, 4, 6, 7, 9, 11 }); // Luminous Lydian
+    else if (params.mood == AmbientMood::Contemplative)
+        setScale ({ 0, 2, 3, 5, 7, 9, 10 }); // Warm Dorian / Aeolian
+    else
+        setScale ({ 0, 2, 4, 5, 7, 9, 11 }); // Major / Ionian
 
-        case AmbientProfile::Kankyo:
-            // Sparse consonant Japanese environmental pools (Yoshimura / Ashikawa)
-            if (params.mood == AmbientMood::Bright)
-                setIntervals ({ 0, 2, 4, 7, 9 });          // Open major pentatonic
-            else if (params.mood == AmbientMood::Contemplative)
-                setIntervals ({ 0, 2, 5, 7, 9, 10 });      // Suspended airy modal
-            else
-                setIntervals ({ 0, 2, 4, 7, 9, 11 });      // Luminous maj9/6 (Nine Post Cards)
-            break;
-
-        case AmbientProfile::Budd:
-            // Soft-pedal piano & shimmer (Plateaux of Mirror / The Pearl / Felt)
-            if (params.mood == AmbientMood::Bright)
-                setIntervals ({ 0, 2, 4, 6, 7, 9, 11 });   // Full Lydian shimmer
-            else if (params.mood == AmbientMood::Contemplative)
-                setIntervals ({ 0, 2, 3, 5, 7, 9, 10 });   // Bittersweet Dorian
-            else
-                setIntervals ({ 0, 2, 4, 7, 9, 11 });      // Yearning maj9/add6
-            break;
-
-        case AmbientProfile::Radigue:
-            // Near-static pure ratios (root, fourth, fifth, ninth / octave)
-            if (params.mood == AmbientMood::Bright)
-                setIntervals ({ 0, 2, 7, 9 });             // Open fifth + sixth + second
-            else if (params.mood == AmbientMood::Contemplative)
-                setIntervals ({ 0, 5, 7, 10 });            // Deep quartal suspension
-            else
-                setIntervals ({ 0, 5, 7, 2 });             // Pure 1:1, 4:3, 3:2, 9:8 ratios
-            break;
-    }
+    // Load active chord from current progression step
+    const auto& cd = getChordForStep (params.profile, params.mood, chordStepIndex);
+    chordRootPc = mod12 (r + cd.rootOff);
+    activeChordSize = 5;
+    activeChord[0] = chordRootPc;
+    for (int i = 0; i < 4; ++i)
+        activeChord[static_cast<size_t> (i + 1)] = mod12 (chordRootPc + cd.tones[i]);
 }
 
-void AmbientGenerativeEngine::mutatePitchPool (const GenerativeParams& params) noexcept
+void AmbientGenerativeEngine::advanceChordProgression (double nowSec, const GenerativeParams& params) noexcept
 {
-    // Section 4: Every 4-8 L4 cycles p=0.2 during Drift: re-pick one note, +-4 st max, keep common tone p=0.6
-    if (pitchPoolSize < 4 || rand01() > 0.20)
-        return;
-    if (rand01() < 0.60)
-        return; // Keep common tones 60% of the time for continuity!
+    ++chordStepIndex;
+    const auto& cd = getChordForStep (params.profile, params.mood, chordStepIndex);
+    const int r = mod12 (params.rootPc);
+    chordRootPc = mod12 (r + cd.rootOff);
+    activeChordSize = 5;
+    activeChord[0] = chordRootPc;
+    for (int i = 0; i < 4; ++i)
+        activeChord[static_cast<size_t> (i + 1)] = mod12 (chordRootPc + cd.tones[i]);
 
-    const int slot = randInt (1, pitchPoolSize - 1); // Never mutate tonic (slot 0)
-    const int delta = randInt (-2, 2);
-    if (delta == 0) return;
-    // Step cleanly inside a consonant diatonic neighbor (never harsh chromatic cluster)
-    static constexpr int kConsonantSteps[7] = { 0, 2, 4, 5, 7, 9, 11 };
-    const int rel = mod12 (pitchPool[static_cast<size_t> (slot)] - params.rootPc);
-    int bestIdx = 0;
-    int bestDist = 99;
-    for (int i = 0; i < 7; ++i) {
-        const int d = std::abs (kConsonantSteps[i] - rel);
-        if (d < bestDist) { bestDist = d; bestIdx = i; }
-    }
-    const int nextIdx = std::clamp (bestIdx + (delta > 0 ? 1 : -1), 0, 6);
-    pitchPool[static_cast<size_t> (slot)] = mod12 (params.rootPc + kConsonantSteps[nextIdx]);
+    nextChordSec = nowSec + chordDurationForProfile (params.profile, params.drift);
 }
 
 bool AmbientGenerativeEngine::violatesHarmonyGuard (int candidateNote, int layer, double nowSec) const noexcept
 {
     for (const auto& a : activeNotes) {
         if (! a.active) continue;
-        // Hard Rule 1 (Section 4): NEVER the same MIDI note sounding at once across layers
-        if (a.note == candidateNote)
+        // Avoid exact duplicate MIDI pitch sounding across different layers simultaneously
+        if (a.note == candidateNote && a.layer != layer)
             return true;
-        // Hard Rule 2 (Section 4): NO two layers within 1 semitone below C4 (MIDI 60)
+        // Avoid muddy low-register minor-second rubs below C4 (MIDI 60)
         if ((candidateNote < 60 || a.note < 60) && a.layer != layer && std::abs (a.note - candidateNote) <= 1)
             return true;
-        // Hard Rule 3 (Section 4 Eno rule): semitone clash (e.g. C/Db) max once per 60 s!
+        // Limit cross-layer minor-second clashes cleanly
         const int pcDiff = std::abs (mod12 (a.note) - mod12 (candidateNote));
-        if (a.layer != layer && (pcDiff == 1 || pcDiff == 11) && (nowSec - lastSemitoneClashSec) < 60.0)
+        if (a.layer != layer && (pcDiff == 1 || pcDiff == 11) && (nowSec - lastSemitoneClashSec) < 25.0)
             return true;
     }
     return false;
 }
 
-int AmbientGenerativeEngine::pickSafeNoteInRegister (int layer, int preferredPitch,
-                                                     const GenerativeParams& params, double nowSec) noexcept
+int AmbientGenerativeEngine::pickNoteFromPool (int layer, const int* pool, int poolLen, int preferredPitch,
+                                               const GenerativeParams& params, double nowSec) noexcept
 {
     const auto reg = params.registers[static_cast<size_t> (layer)];
     const int lo = std::clamp (reg.loNote, 24, 108);
-    const int hi = std::clamp (std::max (lo + 4, reg.hiNote), lo + 4, 112);
+    const int hi = std::clamp (std::max (lo + 5, reg.hiNote), lo + 5, 112);
 
-    // Gather all pool pitches inside [lo, hi]
-    int candidates[32];
+    int candidates[40];
     int nCand = 0;
-    for (int n = lo; n <= hi && nCand < 32; ++n) {
+    for (int n = lo; n <= hi && nCand < 40; ++n) {
         const int pc = mod12 (n);
-        for (int k = 0; k < pitchPoolSize; ++k) {
-            if (pitchPool[static_cast<size_t> (k)] == pc) {
+        for (int k = 0; k < poolLen; ++k) {
+            if (pool[k] == pc) {
                 candidates[nCand++] = n;
                 break;
             }
         }
     }
     if (nCand == 0)
-        return std::clamp (preferredPitch, lo, hi);
+        return std::clamp (preferredPitch > 0 ? preferredPitch : (lo + hi) / 2, lo, hi);
 
-    // Sort/pick closest safe candidate to preferredPitch (with slight randomness if preferredPitch < 0)
     if (preferredPitch < 0) {
-        for (int tries = 0; tries < 10; ++tries) {
+        for (int tries = 0; tries < 8; ++tries) {
             const int c = candidates[randInt (0, nCand - 1)];
-            if (! violatesHarmonyGuard (c, layer, nowSec)) {
-                // Record if a deliberate C/Db color clash occurred
-                for (const auto& a : activeNotes) {
-                    if (a.active && a.layer != layer) {
-                        const int pd = std::abs (mod12 (a.note) - mod12 (c));
-                        if (pd == 1 || pd == 11) { lastSemitoneClashSec = nowSec; break; }
-                    }
-                }
+            if (! violatesHarmonyGuard (c, layer, nowSec))
                 return c;
-            }
         }
-        return -1; // Skip cleanly rather than violating harmony guard!
+        return candidates[randInt (0, nCand - 1)];
     }
 
     int bestNote = -1;
@@ -296,6 +416,13 @@ int AmbientGenerativeEngine::pickSafeNoteInRegister (int layer, int preferredPit
             bestNote = c;
         }
     }
+    if (bestNote < 0) {
+        // Fallback to closest candidate so harmonic phrasing never drops out!
+        for (int i = 0; i < nCand; ++i) {
+            const int dist = std::abs (candidates[i] - preferredPitch);
+            if (dist < bestScore) { bestScore = dist; bestNote = candidates[i]; }
+        }
+    }
     if (bestNote >= 0) {
         for (const auto& a : activeNotes) {
             if (a.active && a.layer != layer) {
@@ -307,19 +434,41 @@ int AmbientGenerativeEngine::pickSafeNoteInRegister (int layer, int preferredPit
     return bestNote;
 }
 
+int AmbientGenerativeEngine::pickChordNote (int layer, int preferredPitch, const GenerativeParams& params, double nowSec) noexcept
+{
+    return pickNoteFromPool (layer, activeChord.data(), activeChordSize, preferredPitch, params, nowSec);
+}
+
+int AmbientGenerativeEngine::pickScaleNote (int layer, int preferredPitch, const GenerativeParams& params, double nowSec) noexcept
+{
+    return pickNoteFromPool (layer, scalePool.data(), scalePoolSize, preferredPitch, params, nowSec);
+}
+
+int AmbientGenerativeEngine::pickBassRoot (int layer, const GenerativeParams& params) const noexcept
+{
+    const auto reg = params.registers[static_cast<size_t> (layer)];
+    const int lo = std::clamp (reg.loNote, 28, 84);
+    const int hi = std::clamp (std::max (lo + 7, reg.hiNote), lo + 7, 96);
+    for (int n = lo; n <= hi; ++n)
+        if (mod12 (n) == chordRootPc)
+            return n;
+    return lo;
+}
+
 void AmbientGenerativeEngine::scheduleNote (int layer, int note, int velocity,
                                             double onTimeSec, double durationSec) noexcept
 {
     if (note < 0 || note > 127)
         return;
     const uint8_t ch = static_cast<uint8_t> (std::clamp (layer, 0, 3));
-    const uint8_t vel = static_cast<uint8_t> (std::clamp (velocity, 12, 110));
-    const double dur = std::clamp (durationSec, 0.4, 42.0);
+    const uint8_t vel = static_cast<uint8_t> (std::clamp (velocity, 18, 114));
+    const double dur = std::clamp (durationSec, 0.35, 36.0);
+    const double startT = std::max (clockSec, onTimeSec);
 
     for (auto& e : pending) {
         if (! e.used) {
             e.used = true;
-            e.timeSec = std::max (clockSec, onTimeSec);
+            e.timeSec = startT;
             e.layer = layer;
             e.status = static_cast<uint8_t> (0x90u | ch);
             e.d1 = static_cast<uint8_t> (note);
@@ -330,7 +479,7 @@ void AmbientGenerativeEngine::scheduleNote (int layer, int note, int velocity,
     for (auto& e : pending) {
         if (! e.used) {
             e.used = true;
-            e.timeSec = std::max (clockSec, onTimeSec) + dur;
+            e.timeSec = startT + dur;
             e.layer = layer;
             e.status = static_cast<uint8_t> (0x80u | ch);
             e.d1 = static_cast<uint8_t> (note);
@@ -374,297 +523,339 @@ void AmbientGenerativeEngine::schedulePitchBend (int layer, int pb14, double tim
 }
 
 //==============================================================================
-// Profile 1: Eno Coprime Tape Loops (exact Section 4 numbers!)
-// Loop lengths: 23.5 / 25.9 / 29.9 / 31.8 s (pairwise coprime in 0.1s -> 18.35 yr cycle)
-// Prime alternative: 17.3 / 22.9 / 29.3 / 37.9 s
-// 1-2 notes per loop, 3-7 s hold, velocity 28-64 (median 44, +-6), onset jitter sigma 40 ms
+// Profile 0: ENO — Phasing Coprime Tape-Loop Ensemble (Airports / Disintegration)
+// Actual recognizable repeating melodic/chord loops on pairwise-coprime periods!
 //==============================================================================
 void AmbientGenerativeEngine::tickEnoLayer (int layer, double nowSec, float arcA, const GenerativeParams& params) noexcept
 {
-    static constexpr double kCoprimeA[4] = { 23.5, 25.9, 29.9, 31.8 };
-    static constexpr double kCoprimeB[4] = { 17.3, 22.9, 29.3, 37.9 };
+    // Musical coprime loop lengths so the user ACTUALLY HEARS phasing loops interlocking in real time!
+    static constexpr double kCoprimeA[4] = { 10.3,  7.9,  6.7, 13.7 };
+    static constexpr double kCoprimeB[4] = { 11.3,  8.9,  7.1, 15.1 };
     const double loopLen = params.usePrimeLoops ? kCoprimeB[layer] : kCoprimeA[layer];
 
-    // Macro Ma/Density maps note prob x0.25..1.5, rests x2.0..0.6
-    const double probScale = 0.35 + 1.15 * static_cast<double> (params.maDensity);
-    const double restScale = 1.65 - 1.05 * static_cast<double> (params.maDensity);
+    const double paceScale = std::clamp (1.35 - 0.65 * static_cast<double> (params.maDensity), 0.62, 1.45);
+    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0);
+    ++layerCycleCount[static_cast<size_t> (layer)];
 
-    // Real tape loops naturally create 15-35% duty cycle via 3.5-7 s notes inside 23.5-31.8 s coprime loops!
-    // Opening cycle (0) always sounds on L1-L3 so pressing Play yields immediate warm ambient music.
-    const bool openingCycle = (layerCycleCount[static_cast<size_t> (layer)] == 0 && layer < 3);
-    const double fireProb = openingCycle ? 1.0 : std::clamp (0.92 * (0.45 + 0.55 * static_cast<double> (arcA)) * probScale, 0.30, 0.98);
-    if (rand01() <= fireProb) {
-        const int note = pickSafeNoteInRegister (layer, -1, params, nowSec);
-        if (note >= 0) {
-            // Velocity 28-64 (median 44, jitter +-6)
-            const int vel = std::clamp (46 + randInt (-8, 12) + randInt (-6, 6), 28, 64);
-            const double dur = randRange (3.8, 7.0) * (layer == 0 ? 1.35 : 1.0);
-            const double jitter = openingCycle ? 0.0 : std::clamp (randGaussian() * 0.040 * (0.5 + 1.5 * params.drift), -0.09, 0.12);
-            scheduleNote (layer, note, vel, nowSec + std::max (0.0, jitter), dur);
-            layerLastNote[static_cast<size_t> (layer)] = note;
-
-            // Optional gentle second note inside the same coprime loop (1-2 notes per loop -> ensemble IOI ~6s!)
-            const double secondChance = (layer == 3) ? 0.25 : 0.62;
-            if (rand01() < secondChance * (0.5 + 0.5 * static_cast<double> (arcA)) * probScale) {
-                const int note2 = pickSafeNoteInRegister (layer, note + randInt (-4, 5), params, nowSec + dur + 2.0);
-                if (note2 >= 0 && note2 != note) {
-                    const double gap2 = randRange (5.5, 11.5) * restScale;
-                    const double dur2 = randRange (3.4, 6.2);
-                    const int vel2 = std::clamp (vel - randInt (2, 8), 26, 60);
-                    scheduleNote (layer, note2, vel2, nowSec + gap2, dur2);
-                }
-            }
-        }
+    if (layer == 0) {
+        // L1: Warm root + fifth harmonic bed anchored to the moving chord progression
+        const int rootN = pickBassRoot (0, params);
+        const double dur = loopLen * paceScale * 0.96;
+        scheduleNote (0, rootN, randInt (62, 76), nowSec, dur);
+        if (rootN + 7 <= params.registers[0].hiNote)
+            scheduleNote (0, rootN + 7, randInt (52, 64), nowSec + 0.06, dur * 0.92);
+        layerLastNote[0] = rootN;
+        nextLayerSec[0] = nowSec + loopLen * paceScale;
+        return;
     }
 
-    ++layerCycleCount[static_cast<size_t> (layer)];
-    // Schedule next onset on the exact coprime loop period (scaled gently by Ma/Density)
-    const double effPeriod = loopLen * std::clamp (0.72 + 0.38 * restScale * 0.5, 0.65, 1.35);
-    nextLayerSec[static_cast<size_t> (layer)] = nowSec + effPeriod;
+    if (layer == 1) {
+        // L2: Lush phasing 2-to-3 note tape-loop chord swell (choir / strings / keys)
+        const auto& m = enoMotifs[1];
+        const int base = (params.registers[1].loNote + params.registers[1].hiNote) / 2;
+        const int n1 = pickChordNote (1, base - 3 + m.degrees[0] * 2, params, nowSec);
+        const int n2 = pickChordNote (1, n1 + 4, params, nowSec);
+        const int n3 = pickChordNote (1, n2 + 3, params, nowSec);
+        const double dur = std::min (loopLen * paceScale * 0.88, 6.8);
+        scheduleNote (1, n1, m.vels[0], nowSec, dur);
+        if (n2 != n1) scheduleNote (1, n2, m.vels[1], nowSec + m.offsets[1], dur * 0.95);
+        if (n3 != n2 && n3 != n1 && params.maDensity > 0.30f)
+            scheduleNote (1, n3, std::max (48, m.vels[1] - 4), nowSec + m.offsets[1] * 1.9, dur * 0.90);
+        layerLastNote[1] = n2;
+        nextLayerSec[1] = nowSec + loopLen * paceScale;
+        return;
+    }
+
+    if (layer == 2) {
+        // L3: Signature repeating 3-to-4 note Eno/Basinski tape-loop motif that subtly evolves each pass!
+        auto& m = enoMotifs[2];
+        const int mid = (params.registers[2].loNote + params.registers[2].hiNote) / 2;
+        // Slowly mutate 1 note of the loop every 3 passes so it stays alive & hypnotic
+        if (! opening && (layerCycleCount[2] % 3) == 0 && rand01() < (0.35 + 0.45 * params.drift)) {
+            const int slot = randInt (0, std::max (0, m.count - 1));
+            m.degrees[static_cast<size_t> (slot)] = randInt (0, 4);
+        }
+        const int notesToPlay = std::clamp (params.maDensity < 0.25f ? 2 : m.count, 2, 4);
+        for (int k = 0; k < notesToPlay; ++k) {
+            const int target = mid - 4 + m.degrees[static_cast<size_t> (k)] * 3;
+            const int n = pickChordNote (2, target, params, nowSec + m.offsets[static_cast<size_t> (k)]);
+            const double jit = opening ? 0.0 : std::clamp (randGaussian() * 0.025 * (0.4 + params.drift), -0.04, 0.05);
+            const int v = std::clamp (m.vels[static_cast<size_t> (k)] + randInt (-4, 5), 52, 86);
+            scheduleNote (2, n, v, nowSec + std::max (0.0, m.offsets[static_cast<size_t> (k)] + jit),
+                          m.durs[static_cast<size_t> (k)]);
+            layerLastNote[2] = n;
+        }
+        nextLayerSec[2] = nowSec + loopLen * paceScale;
+        return;
+    }
+
+    // L4: Rare, luminous upper-register halo bell/overtone (ZERO fast arp — 1 sustained chime per 12-16s!)
+    if (opening || rand01() < std::clamp (0.68 * (0.45 + 0.65 * static_cast<double> (arcA)), 0.35, 0.90)) {
+        const int n = pickChordNote (3, layerLastNote[2] + 12, params, nowSec);
+        scheduleNote (3, n, randInt (46, 64), nowSec, randRange (4.5, 7.5));
+        layerLastNote[3] = n;
+    }
+    nextLayerSec[3] = nowSec + loopLen * paceScale;
 }
 
 //==============================================================================
-// Profile 2: Japanese Kankyo Ongaku (Yoshimura / Ashikawa — generous Ma!)
+// Profile 1: KANKYO — Crisp Japanese Melodic Minimalism (Yoshimura / Sakamoto)
+// Sparkling rolled Rhodes/DX chords + playful 4-to-6 note crystalline phrases!
 //==============================================================================
 void AmbientGenerativeEngine::tickKankyoLayer (int layer, double nowSec, float arcA, const GenerativeParams& params) noexcept
 {
-    const double probScale = 0.25 + 1.25 * static_cast<double> (params.maDensity);
-    const double restScale = 2.0 - 1.4 * static_cast<double> (params.maDensity);
-
-    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0 && layer < 3);
+    const double paceScale = std::clamp (1.35 - 0.70 * static_cast<double> (params.maDensity), 0.58, 1.48);
+    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0);
     ++layerCycleCount[static_cast<size_t> (layer)];
 
     if (layer == 0) {
-        // L1: Quiet warm environmental bed / single low tone
-        const int note = pickSafeNoteInRegister (0, params.registers[0].loNote + 7, params, nowSec);
-        if (note >= 0 && (opening || rand01() < 0.78 * arcA * probScale)) {
-            const double dur = randRange (9.0, 15.0);
-            scheduleNote (0, note, randInt (30, 48), nowSec, dur);
-            layerLastNote[0] = note;
-        }
-        nextLayerSec[0] = nowSec + randRange (13.0, 20.0) * restScale;
+        // L1: Clean articulated bass root + occasional gentle octave/fifth bounce
+        const int rootN = pickBassRoot (0, params);
+        const double gap = randRange (5.2, 7.8) * paceScale;
+        scheduleNote (0, rootN, randInt (64, 78), nowSec, gap * 0.92);
+        if (rand01() < 0.55 && rootN + 7 <= params.registers[0].hiNote)
+            scheduleNote (0, rootN + 7, randInt (50, 64), nowSec + gap * 0.48, gap * 0.46);
+        layerLastNote[0] = rootN;
+        nextLayerSec[0] = nowSec + gap;
         return;
     }
 
     if (layer == 1) {
-        // L2: Sparse translucent Rhodes/piano dyad with wide rubato stagger
-        if (opening || rand01() < 0.70 * arcA * probScale) {
-            const int n1 = pickSafeNoteInRegister (1, -1, params, nowSec);
-            if (n1 >= 0) {
-                const double dur = randRange (4.2, 7.8);
-                const int v1 = randInt (32, 54);
-                scheduleNote (1, n1, v1, nowSec, dur);
-                layerLastNote[1] = n1;
-                if (rand01() < 0.55) {
-                    const int n2 = pickSafeNoteInRegister (1, n1 + 7, params, nowSec);
-                    if (n2 >= 0 && std::abs (n2 - n1) >= 3)
-                        scheduleNote (1, n2, std::max (24, v1 - 6), nowSec + randRange (0.06, 0.22), dur * 0.92);
-                }
-            }
-        }
-        nextLayerSec[1] = nowSec + randRange (8.0, 15.0) * restScale;
+        // L2: Lush, tactile ROLLED 3-note Rhodes / DX E-Piano / Guitar chord (45-85 ms hand roll!)
+        const int base = params.registers[1].loNote + 2;
+        const int n1 = pickChordNote (1, base, params, nowSec);
+        const int n2 = pickChordNote (1, n1 + 4, params, nowSec);
+        const int n3 = pickChordNote (1, n2 + 3, params, nowSec);
+        const double dur = randRange (3.8, 6.0) * paceScale;
+        const int v = randInt (60, 78);
+        const double roll = randRange (0.045, 0.085);
+        scheduleNote (1, n1, v, nowSec, dur);
+        if (n2 != n1) scheduleNote (1, n2, std::max (50, v - 4), nowSec + roll, dur * 0.96);
+        if (n3 != n2 && n3 != n1) scheduleNote (1, n3, std::max (48, v - 7), nowSec + roll * 2.0, dur * 0.92);
+        layerLastNote[1] = n2;
+        nextLayerSec[1] = nowSec + randRange (4.4, 6.8) * paceScale;
         return;
     }
 
     if (layer == 2) {
-        // L3: Sparse 2-to-3 note crystalline figure framed by deep Ma (6-14 s silence!)
-        if (opening || rand01() < 0.72 * arcA * probScale) {
-            int cur = pickSafeNoteInRegister (2, layerLastNote[2] + randInt (-3, 4), params, nowSec);
-            if (cur >= 0) {
-                const int count = randInt (2, 3);
-                double t = nowSec;
-                for (int k = 0; k < count; ++k) {
-                    const int v = std::clamp (48 - k * 5 + randInt (-4, 5), 26, 62);
-                    const double hold = randRange (2.4, 4.6);
-                    scheduleNote (2, cur, v, t, hold);
-                    layerLastNote[2] = cur;
-                    t += randRange (1.1, 2.3);
-                    const int nextN = pickSafeNoteInRegister (2, cur + (rand01() < 0.5 ? 2 : -2), params, t);
-                    if (nextN >= 0) cur = nextN;
-                }
-            }
+        // L3: Sparkling 4-to-6 note crystalline melodic phrase (Marimba / Guitar / Piano) + crisp Ma breath!
+        const int count = std::clamp (static_cast<int> (std::lround (3.0 + 3.0 * params.maDensity)), 3, 6);
+        int cur = pickChordNote (2, (params.registers[2].loNote + params.registers[2].hiNote) / 2, params, nowSec);
+        int dir = rand01() < 0.55 ? 1 : -1;
+        double t = nowSec;
+        for (int k = 0; k < count; ++k) {
+            const bool last = (k == count - 1);
+            const int v = std::clamp (76 - k * 3 + randInt (-5, 7), 56, 88);
+            const double hold = last ? randRange (2.4, 4.0) : randRange (0.9, 1.8);
+            scheduleNote (2, cur, v, t, hold);
+            layerLastNote[2] = cur;
+            // Expressive Japanese rhythmic breathing (syncopated 0.35..0.95 s steps)
+            const double stepGap = (k % 2 == 0) ? randRange (0.36, 0.68) : randRange (0.55, 1.05);
+            t += stepGap * std::clamp (paceScale, 0.72, 1.25);
+
+            const int jump = dir * randInt (2, 4);
+            const int nextN = (k == count - 2)
+                ? pickChordNote (2, cur + jump, params, t) // Land melodically on a chord tone!
+                : pickScaleNote (2, cur + jump, params, t);
+            if (nextN >= 0) cur = nextN;
+            if (cur >= params.registers[2].hiNote - 2) dir = -1;
+            else if (cur <= params.registers[2].loNote + 2) dir = 1;
         }
-        nextLayerSec[2] = nowSec + randRange (8.5, 16.5) * restScale;
+        // Crisp breathing Ma after phrase (2.2..4.2 s — never dead silence!)
+        nextLayerSec[2] = t + randRange (2.0, 3.8) * paceScale;
         return;
     }
 
-    // L4: Ultra-sparse distant harmonic glass / room breath (ZERO fast arp!)
-    if (rand01() < 0.52 * arcA * probScale) {
-        const int n = pickSafeNoteInRegister (3, -1, params, nowSec);
-        if (n >= 0) {
-            scheduleNote (3, n, randInt (24, 42), nowSec, randRange (4.0, 7.5));
-            layerLastNote[3] = n;
+    // L4: Delicate high sparkle accent (2-note answering chime every 9-14 s — NEVER a fast arp!)
+    if (opening || rand01() < std::clamp (0.72 * (0.5 + 0.5 * static_cast<double> (arcA)), 0.40, 0.92)) {
+        const int n1 = pickChordNote (3, layerLastNote[2] + 12, params, nowSec);
+        scheduleNote (3, n1, randInt (52, 68), nowSec, randRange (3.2, 5.5));
+        if (rand01() < 0.45) {
+            const int n2 = pickChordNote (3, n1 + 5, params, nowSec + 0.65);
+            if (n2 != n1)
+                scheduleNote (3, n2, randInt (44, 58), nowSec + randRange (0.55, 0.95), randRange (3.8, 6.0));
         }
+        layerLastNote[3] = n1;
     }
-    nextLayerSec[3] = nowSec + randRange (14.0, 26.0) * restScale;
+    nextLayerSec[3] = nowSec + randRange (9.5, 14.5) * paceScale;
 }
 
 //==============================================================================
-// Profile 3: Budd Soft-Pedal Piano & Shimmer (The Pearl / Plateaux of Mirror / Felt)
+// Profile 2: BUDD — Emotional Chord Progressions & Singing Melodies (Budd / Frahm / Rhubarb)
 //==============================================================================
 void AmbientGenerativeEngine::tickBuddLayer (int layer, double nowSec, float arcA, const GenerativeParams& params) noexcept
 {
-    const double probScale = 0.25 + 1.25 * static_cast<double> (params.maDensity);
-    const double restScale = 2.0 - 1.4 * static_cast<double> (params.maDensity);
-
-    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0 && layer < 3);
+    const double paceScale = std::clamp (1.35 - 0.65 * static_cast<double> (params.maDensity), 0.60, 1.45);
+    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0);
+    ++layerCycleCount[static_cast<size_t> (layer)];
 
     if (layer == 0) {
-        // L1: Deep warm soft pedal root/fifth anchor
-        const int target = (layerCycleCount[0] % 3 == 2) ? (params.registers[0].loNote + 7) : (params.registers[0].loNote + 2);
-        const int n = pickSafeNoteInRegister (0, target, params, nowSec);
-        if (n >= 0 && (opening || rand01() < 0.85 * arcA * probScale)) {
-            const double dur = randRange (11.0, 18.0);
-            scheduleNote (0, n, randInt (32, 50), nowSec, dur);
-            layerLastNote[0] = n;
-        }
-        ++layerCycleCount[0];
-        nextLayerSec[0] = nowSec + randRange (12.0, 19.0) * restScale;
+        // L1: Deep warm bass root + fifth pedal moving cleanly with the chord progression
+        const int rootN = pickBassRoot (0, params);
+        const double dur = randRange (7.5, 10.5) * paceScale;
+        scheduleNote (0, rootN, randInt (64, 78), nowSec, dur);
+        if (rootN + 7 <= params.registers[0].hiNote)
+            scheduleNote (0, rootN + 7, randInt (52, 64), nowSec + 0.09, dur * 0.92);
+        layerLastNote[0] = rootN;
+        nextLayerSec[0] = nowSec + dur * 0.94;
         return;
     }
 
     if (layer == 1) {
-        // L2: Asynchronous lush choir/pad cloud (2-3 gentle staggered voices)
-        ++layerCycleCount[1];
-        if (opening || rand01() < 0.80 * arcA * probScale) {
-            const int n1 = pickSafeNoteInRegister (1, -1, params, nowSec);
-            if (n1 >= 0) {
-                const double dur = randRange (7.5, 13.5);
-                const int v1 = randInt (30, 50);
-                scheduleNote (1, n1, v1, nowSec, dur);
-                layerLastNote[1] = n1;
-                const int n2 = pickSafeNoteInRegister (1, n1 + 5, params, nowSec);
-                if (n2 >= 0 && std::abs (n2 - n1) >= 3)
-                    scheduleNote (1, n2, std::max (24, v1 - 5), nowSec + randRange (0.14, 0.42), dur * 0.94);
-            }
-        }
-        nextLayerSec[1] = nowSec + randRange (10.5, 17.5) * restScale;
+        // L2: Lush 3-note blooming harmony cloud (Choir / Strings / CS-80 / Cassette Synth)
+        const int lo = params.registers[1].loNote + 2;
+        const int n1 = pickChordNote (1, lo, params, nowSec);
+        const int n2 = pickChordNote (1, n1 + 4, params, nowSec);
+        const int n3 = pickChordNote (1, n2 + 3, params, nowSec);
+        const double dur = randRange (6.5, 9.5) * paceScale;
+        const int v = randInt (58, 74);
+        scheduleNote (1, n1, v, nowSec, dur);
+        if (n2 != n1) scheduleNote (1, n2, std::max (50, v - 3), nowSec + 0.11, dur * 0.96);
+        if (n3 != n2 && n3 != n1) scheduleNote (1, n3, std::max (48, v - 6), nowSec + 0.24, dur * 0.92);
+        layerLastNote[1] = n2;
+        nextLayerSec[1] = nowSec + dur * 0.90;
         return;
     }
 
     if (layer == 2) {
-        // L3: Yearning soft-pedal piano motif (3-5 slow singing notes with prominent sustain)
+        // L3: Expressive singing 5-to-7 note human piano/keys melody with real phrasing & cadence!
         if (buddPhraseRemaining <= 0) {
-            if (rand01() > 0.78 * arcA * probScale) {
-                nextLayerSec[2] = nowSec + randRange (4.5, 9.0) * restScale;
-                return;
-            }
-            buddPhraseRemaining = randInt (3, 5);
+            buddPhraseRemaining = randInt (4, 6);
             buddContourDir = rand01() < 0.55 ? 1 : -1;
-            const int startN = pickSafeNoteInRegister (2, (params.registers[2].loNote + params.registers[2].hiNote) / 2, params, nowSec);
-            if (startN >= 0) buddLastMotifNote = startN;
+            const int mid = (params.registers[2].loNote + params.registers[2].hiNote) / 2;
+            buddLastMotifNote = pickChordNote (2, mid + randInt (-3, 4), params, nowSec);
         }
 
+        const bool isCadence = (buddPhraseRemaining == 1);
         const int stepTarget = buddLastMotifNote + buddContourDir * randInt (1, 3);
-        int note = pickSafeNoteInRegister (2, stepTarget, params, nowSec);
-        if (note < 0) note = pickSafeNoteInRegister (2, -1, params, nowSec);
+        const int note = isCadence
+            ? pickChordNote (2, stepTarget, params, nowSec)
+            : pickScaleNote (2, stepTarget, params, nowSec);
+
         if (note >= 0) {
             buddLastMotifNote = note;
             if (note >= params.registers[2].hiNote - 2) buddContourDir = -1;
             else if (note <= params.registers[2].loNote + 2) buddContourDir = 1;
 
-            const bool isCadence = (buddPhraseRemaining == 1);
-            const double hold = isCadence ? randRange (5.0, 8.5) : randRange (3.2, 5.8);
-            const int vel = std::clamp ((isCadence ? 36 : 46) + randInt (-8, 8), 26, 58);
-            const double rubato = std::clamp (randGaussian() * 0.045 * (0.5 + params.drift), -0.06, 0.09);
+            // Expressive phrase arch: swell toward peak then resolve warmly on cadence!
+            const int archBoost = (buddPhraseRemaining == 3) ? 8 : (isCadence ? -6 : 2);
+            const int vel = std::clamp (68 + archBoost + randInt (-6, 6), 52, 88);
+            const double hold = isCadence ? randRange (3.8, 6.2) : randRange (1.6, 3.0);
+            const double rubato = opening ? 0.0 : std::clamp (randGaussian() * 0.030 * (0.5 + params.drift), -0.04, 0.06);
             scheduleNote (2, note, vel, nowSec + std::max (0.0, rubato), hold);
             layerLastNote[2] = note;
         }
 
         --buddPhraseRemaining;
-        if (buddPhraseRemaining <= 0) {
-            nextLayerSec[2] = nowSec + randRange (7.0, 14.5) * restScale; // Breathing Ma after phrase
-        } else {
-            nextLayerSec[2] = nowSec + randRange (1.7, 3.8) * (0.75 + 0.45 * restScale * 0.5);
-        }
+        if (buddPhraseRemaining <= 0)
+            nextLayerSec[2] = nowSec + randRange (3.2, 5.8) * paceScale; // Warm emotional breath between phrases
+        else
+            nextLayerSec[2] = nowSec + randRange (0.65, 1.55) * std::clamp (paceScale, 0.72, 1.25);
         return;
     }
 
-    // L4: Rare octave/fifth shimmer halo above L3 (spaced 15-28 s, ZERO arp!)
-    if (rand01() < 0.55 * arcA * probScale) {
+    // L4: Soaring angelic shimmer halo (1 sustained octave/fifth note per chord change — ZERO fast arp!)
+    if (opening || rand01() < std::clamp (0.72 * (0.45 + 0.65 * static_cast<double> (arcA)), 0.40, 0.90)) {
         const int target = layerLastNote[2] + (rand01() < 0.65 ? 12 : 7);
-        const int n = pickSafeNoteInRegister (3, target, params, nowSec);
-        if (n >= 0) {
-            scheduleNote (3, n, randInt (22, 40), nowSec, randRange (5.5, 9.5));
-            layerLastNote[3] = n;
-        }
+        const int n = pickChordNote (3, target, params, nowSec);
+        scheduleNote (3, n, randInt (46, 64), nowSec, randRange (5.0, 8.0));
+        layerLastNote[3] = n;
     }
-    nextLayerSec[3] = nowSec + randRange (15.0, 28.0) * restScale;
+    nextLayerSec[3] = nowSec + randRange (10.0, 16.0) * paceScale;
 }
 
 //==============================================================================
-// Profile 4: Radigue Just-Intonation Beating Drone & Field Swells
-// Near-static overlapping 16-32 s tones + subtle continuous pitch-bend beating
+// Profile 3: RADIGUE — Cinematic Orchestral Swells, CS-80 Brass & Living Field Soundscapes
 //==============================================================================
 void AmbientGenerativeEngine::tickRadigueLayer (int layer, double nowSec, float arcA, const GenerativeParams& params) noexcept
 {
-    const double probScale = 0.25 + 1.25 * static_cast<double> (params.maDensity);
-    const double restScale = 2.0 - 1.4 * static_cast<double> (params.maDensity);
+    const double paceScale = std::clamp (1.35 - 0.60 * static_cast<double> (params.maDensity), 0.65, 1.45);
+    const bool opening = (layerCycleCount[static_cast<size_t> (layer)] == 0);
+    ++layerCycleCount[static_cast<size_t> (layer)];
 
-    if (layer == 0 || layer == 1) {
-        // L1 & L2: Long overlapping crossfaded pure-interval drone tones
-        const int n = pickSafeNoteInRegister (layer, -1, params, nowSec);
-        if (n >= 0 && rand01() < std::max (0.65, 0.90 * arcA * probScale)) {
-            const double dur = randRange (18.0, 30.0);
-            const int vel = randInt (34, 52);
-            scheduleNote (layer, n, vel, nowSec, dur);
-            layerLastNote[static_cast<size_t> (layer)] = n;
-            // Overlap gently before previous tone decays (Radigue tape crossfade!)
-            nextLayerSec[static_cast<size_t> (layer)] = nowSec + dur * randRange (0.72, 0.88);
-            return;
-        }
-        nextLayerSec[static_cast<size_t> (layer)] = nowSec + randRange (10.0, 16.0) * restScale;
+    if (layer == 0) {
+        // L1: Monumental multi-octave root + fifth foundation (Celli / Hurdy-Gurdy / Sub Brass / Jikasei)
+        const int rootN = pickBassRoot (0, params);
+        const double dur = randRange (11.0, 16.0) * paceScale;
+        scheduleNote (0, rootN, randInt (68, 84), nowSec, dur);
+        if (rootN + 7 <= params.registers[0].hiNote)
+            scheduleNote (0, rootN + 7, randInt (58, 72), nowSec + 0.08, dur * 0.96);
+        if (rootN + 12 <= params.registers[0].hiNote)
+            scheduleNote (0, rootN + 12, randInt (50, 64), nowSec + 0.18, dur * 0.90);
+        layerLastNote[0] = rootN;
+        nextLayerSec[0] = nowSec + dur * 0.80; // Lush overlap crossfade!
+        return;
+    }
+
+    if (layer == 1) {
+        // L2: Grand overlapping 3-voice orchestral/brass/choir chord swell
+        const int lo = params.registers[1].loNote + 1;
+        const int n1 = pickChordNote (1, lo, params, nowSec);
+        const int n2 = pickChordNote (1, n1 + 5, params, nowSec);
+        const int n3 = pickChordNote (1, n2 + 4, params, nowSec);
+        const double dur = randRange (9.5, 14.0) * paceScale;
+        const int v = randInt (62, 78);
+        scheduleNote (1, n1, v, nowSec, dur);
+        if (n2 != n1) scheduleNote (1, n2, std::max (54, v - 3), nowSec + 0.16, dur * 0.95);
+        if (n3 != n2 && n3 != n1) scheduleNote (1, n3, std::max (50, v - 6), nowSec + 0.34, dur * 0.90);
+        layerLastNote[1] = n2;
+        nextLayerSec[1] = nowSec + dur * 0.78;
         return;
     }
 
     if (layer == 2) {
-        // L3: Very sparse distant single tonal anchor (Biosphere / Roden)
-        if (rand01() < 0.45 * arcA * probScale) {
-            const int n = pickSafeNoteInRegister (2, -1, params, nowSec);
-            if (n >= 0) {
-                scheduleNote (2, n, randInt (24, 42), nowSec, randRange (7.0, 13.0));
-                layerLastNote[2] = n;
-            }
-        }
-        nextLayerSec[2] = nowSec + randRange (16.0, 28.0) * restScale;
+        // L3: Evocative cinematic 2-to-3 note slow brass / strings / violin call answering the harmony!
+        const int mid = (params.registers[2].loNote + params.registers[2].hiNote) / 2;
+        const int n1 = pickChordNote (2, mid, params, nowSec);
+        const int n2 = pickScaleNote (2, n1 + (rand01() < 0.55 ? 2 : -2), params, nowSec + 1.8);
+        const int n3 = pickChordNote (2, n2 + (rand01() < 0.5 ? 3 : -3), params, nowSec + 3.6);
+        scheduleNote (2, n1, randInt (60, 76), nowSec, randRange (3.2, 4.8));
+        if (n2 != n1)
+            scheduleNote (2, n2, randInt (56, 72), nowSec + randRange (1.5, 2.5), randRange (3.0, 4.6));
+        if (n3 != n2 && params.maDensity > 0.32f)
+            scheduleNote (2, n3, randInt (52, 68), nowSec + randRange (3.2, 4.8), randRange (4.2, 6.5));
+        layerLastNote[2] = n3;
+        nextLayerSec[2] = nowSec + randRange (7.5, 11.5) * paceScale;
         return;
     }
 
-    // L4: Subtle lowercase field-recording / overtone breath swell (18-30 s!)
-    if (rand01() < 0.65 * arcA * probScale) {
-        const int n = pickSafeNoteInRegister (3, params.registers[3].loNote + 5, params, nowSec);
-        if (n >= 0) {
-            scheduleNote (3, n, randInt (24, 40), nowSec, randRange (14.0, 24.0));
-            layerLastNote[3] = n;
-        }
+    // L4: Living organic soundscape / wind / birds / Jikasei texture swell (continuous overlapping presence!)
+    if (opening || rand01() < std::clamp (0.82 * (0.5 + 0.5 * static_cast<double> (arcA)), 0.50, 0.96)) {
+        const int n = pickChordNote (3, params.registers[3].loNote + 5, params, nowSec);
+        const double dur = randRange (10.0, 16.0) * paceScale;
+        scheduleNote (3, n, randInt (52, 68), nowSec, dur);
+        layerLastNote[3] = n;
+        nextLayerSec[3] = nowSec + dur * 0.82;
+        return;
     }
-    nextLayerSec[3] = nowSec + randRange (16.0, 26.0) * restScale;
+    nextLayerSec[3] = nowSec + randRange (10.0, 15.0) * paceScale;
 }
 
 void AmbientGenerativeEngine::tickBreathingCCs (double nowSec, float arcA, const GenerativeParams& params) noexcept
 {
     if (nowSec < nextCcSec)
         return;
-    nextCcSec = nowSec + 0.14; // Smooth ~7 Hz breathing updates (lightweight, musical)
+    nextCcSec = nowSec + 0.12; // Smooth ~8 Hz breathing modulation
 
-    const double driftRate = 0.04 + 0.14 * static_cast<double> (params.drift);
+    // Expressive, audible filter & volume swells (faster & more alive than before!)
+    const double driftRate = 0.14 + 0.32 * static_cast<double> (params.drift);
     for (int l = 0; l < 4; ++l) {
-        ccPhases[static_cast<size_t> (l)] += 0.14 * driftRate * (1.0 + 0.23 * l);
+        ccPhases[static_cast<size_t> (l)] += 0.12 * driftRate * (1.0 + 0.27 * l);
         const double ph = ccPhases[static_cast<size_t> (l)];
         const double wave1 = 0.5 + 0.5 * std::sin (ph);
-        const double wave2 = 0.5 + 0.5 * std::sin (ph * 0.63 + 1.4);
+        const double wave2 = 0.5 + 0.5 * std::sin (ph * 0.67 + 1.4);
 
-        // CC11 (Expression swell) & CC74 (Brightness drift) & CC1 (Mod)
-        const int cc11 = std::clamp (static_cast<int> (std::lround (54.0 + 52.0 * (0.45 * wave1 + 0.55 * arcA))), 28, 118);
-        const int cc74 = std::clamp (static_cast<int> (std::lround (42.0 + 58.0 * wave2 * (0.6 + 0.4 * arcA))), 22, 114);
+        // Keep CC11 & CC74 bright, present, and breathing (never choking instruments into muffled mud!)
+        const int cc11 = std::clamp (static_cast<int> (std::lround (86.0 + 34.0 * (0.55 * wave1 + 0.45 * arcA))), 64, 124);
+        const int cc74 = std::clamp (static_cast<int> (std::lround (76.0 + 44.0 * wave2 * (0.65 + 0.35 * arcA))), 54, 124);
         scheduleCC (l, 11, cc11, nowSec);
         scheduleCC (l, 74, cc74, nowSec);
 
-        // Radigue beating / Tape Age micro-detune via 14-bit Pitch Bend (assume +-2 semitones = +-200 cents)
-        if (params.profile == AmbientProfile::Radigue || params.tapeAge > 0.35f) {
+        // Subtle organic pitch drift on Radigue / high Tape Age
+        if (params.profile == AmbientProfile::Radigue || params.tapeAge > 0.32f) {
             const double cents = (params.profile == AmbientProfile::Radigue)
-                ? (4.0 + 6.0 * params.drift) * std::sin (ph * 0.37 + l * 1.1)
-                : (3.0 * params.tapeAge) * std::sin (ph * 0.71 + l * 0.8);
+                ? (5.0 + 7.0 * params.drift) * std::sin (ph * 0.42 + l * 1.1)
+                : (4.5 * params.tapeAge) * std::sin (ph * 0.85 + l * 0.8);
             const int pb = 8192 + static_cast<int> (std::lround ((cents / 200.0) * 8192.0));
             schedulePitchBend (l, pb, nowSec);
         }
@@ -679,9 +870,9 @@ void AmbientGenerativeEngine::updateOrbit (double dtSec, const GenerativeParams&
         return;
     }
 
-    // Orbit period 30 s .. 12 min controlled by Drift macro (Drift=1 -> 30s, Drift=0 -> 360s)
-    const double periodSec = 360.0 * std::pow (30.0 / 360.0, std::clamp (static_cast<double> (params.drift), 0.0, 1.0));
-    orbitPhase += dtSec / std::max (10.0, periodSec);
+    // Audibly alive orbit period: 16 s .. 90 s controlled by Drift macro (Drift=1 -> 16s, Drift=0 -> 90s)
+    const double periodSec = 90.0 * std::pow (16.0 / 90.0, std::clamp (static_cast<double> (params.drift), 0.0, 1.0));
+    orbitPhase += dtSec / std::max (8.0, periodSec);
     if (orbitPhase >= 1.0) orbitPhase -= 1.0;
 
     const double a = orbitPhase * kTwoPi;
@@ -701,13 +892,12 @@ void AmbientGenerativeEngine::updateOrbit (double dtSec, const GenerativeParams&
             y = 0.5f + 0.38f * static_cast<float> (std::sin (3.0 * a + 0.4));
             break;
         case OrbitMode::DrunkWalk: {
-            // Smooth Ornstein-Uhlenbeck random walk (sigma 0.01..0.05/s)
-            const float sigma = 0.012f + 0.038f * params.drift;
+            const float sigma = 0.030f + 0.075f * params.drift;
             const float dtF = static_cast<float> (dtSec);
-            drunkVx += (0.5f - drunkX) * 0.08f * dtF + static_cast<float> (randGaussian()) * sigma * std::sqrt (dtF);
-            drunkVy += (0.5f - drunkY) * 0.08f * dtF + static_cast<float> (randGaussian()) * sigma * std::sqrt (dtF);
-            drunkVx *= std::exp (-0.8f * dtF);
-            drunkVy *= std::exp (-0.8f * dtF);
+            drunkVx += (0.5f - drunkX) * 0.14f * dtF + static_cast<float> (randGaussian()) * sigma * std::sqrt (dtF);
+            drunkVy += (0.5f - drunkY) * 0.14f * dtF + static_cast<float> (randGaussian()) * sigma * std::sqrt (dtF);
+            drunkVx *= std::exp (-0.75f * dtF);
+            drunkVy *= std::exp (-0.75f * dtF);
             drunkX = std::clamp (drunkX + drunkVx * dtF, 0.08f, 0.92f);
             drunkY = std::clamp (drunkY + drunkVy * dtF, 0.08f, 0.92f);
             x = drunkX;
@@ -739,71 +929,65 @@ float AmbientGenerativeEngine::computeArcDensity (double arcP, ArcMode mode, Arc
     outTapeAgeBonus = 0.0f;
 
     if (mode == ArcMode::DayMode) {
-        // Reflection-inspired circadian curve: 07:00 A=0.3, 13:00-17:00 A=0.9, 21:00 A=0.5, 04:00-06:00 A=0.15
         const std::time_t now = std::time (nullptr);
         std::tm localTm {};
         localtime_r (&now, &localTm);
         const float hr = static_cast<float> (localTm.tm_hour) + static_cast<float> (localTm.tm_min) / 60.0f;
-        float a = 0.5f;
-        if (hr >= 4.0f && hr < 7.0f)       a = 0.15f + 0.15f * ((hr - 4.0f) / 3.0f);
-        else if (hr >= 7.0f && hr < 13.0f) a = 0.30f + 0.60f * ((hr - 7.0f) / 6.0f);
-        else if (hr >= 13.0f && hr < 17.0f) a = 0.90f;
-        else if (hr >= 17.0f && hr < 21.0f) a = 0.90f - 0.40f * ((hr - 17.0f) / 4.0f);
+        float a = 0.72f;
+        if (hr >= 4.0f && hr < 7.0f)       a = 0.48f + 0.18f * ((hr - 4.0f) / 3.0f);
+        else if (hr >= 7.0f && hr < 13.0f) a = 0.66f + 0.30f * ((hr - 7.0f) / 6.0f);
+        else if (hr >= 13.0f && hr < 17.0f) a = 0.96f;
+        else if (hr >= 17.0f && hr < 21.0f) a = 0.96f - 0.24f * ((hr - 17.0f) / 4.0f);
         else {
             const float nightHr = (hr >= 21.0f) ? (hr - 21.0f) : (hr + 3.0f);
-            a = 0.50f - 0.35f * std::clamp (nightHr / 7.0f, 0.0f, 1.0f);
+            a = 0.72f - 0.24f * std::clamp (nightHr / 7.0f, 0.0f, 1.0f);
         }
-        outStage = (a < 0.35f) ? ArcStage::Intro : (a > 0.75f ? ArcStage::Bloom : ArcStage::Drift);
-        outLayerGates = {{ 1.0f, smoothStep (0.18f, 0.35f, a), smoothStep (0.28f, 0.50f, a), smoothStep (0.22f, 0.42f, a) }};
+        outStage = (a < 0.60f) ? ArcStage::Intro : (a > 0.84f ? ArcStage::Bloom : ArcStage::Drift);
+        outLayerGates = {{ 1.0f, 0.90f, 0.94f, 0.82f }};
         return a;
     }
 
     if (mode == ArcMode::Endless) {
-        // Gentle infinite tide between Bloom and Drift (all layers alive, zero hard ending)
-        const float tide = 0.78f + 0.16f * std::sin (static_cast<float> (arcP * kTwoPi));
-        outStage = (tide > 0.84f) ? ArcStage::Bloom : ArcStage::Drift;
+        const float tide = 0.84f + 0.14f * std::sin (static_cast<float> (arcP * kTwoPi));
+        outStage = (tide > 0.88f) ? ArcStage::Bloom : ArcStage::Drift;
         outLayerGates = {{ 1.0f, 1.0f, 1.0f, 1.0f }};
         return tide;
     }
 
-    // Exact Section 4 Auto Arc / Manual Scrub curve:
-    // Intro 0-15% (A 0.2->0.6, layers enter L1, L2, L4, L3)
-    // Bloom 15-45% (A 0.6->1.0)
-    // Drift 45-80% (A ~0.85 +- 0.1 slow sine; pool mutation only here)
-    // Decay 80-100% (exponential -> 0.15, exits L3, L4, L2, L1; Tape Age +20%)
+    // Auto Arc / Manual Scrub: NEVER mute layers to 0 on startup!
+    // Intro opens immediately alive & rich (0.78..0.95), blooms to 1.0, drifts organically, and gently resolves in Decay.
     const float p = std::clamp (static_cast<float> (arcP), 0.0f, 1.0f);
 
-    // Layer entrances in Intro (L1 -> L2 -> L4 -> L3) & exits in Decay (L3 -> L4 -> L2 -> L1)
-    const float inL1 = smoothStep (0.00f, 0.04f, p);
-    const float inL2 = smoothStep (0.03f, 0.08f, p);
-    const float inL4 = smoothStep (0.07f, 0.12f, p);
-    const float inL3 = smoothStep (0.10f, 0.15f, p);
+    const float inL1 = 0.88f + 0.12f * smoothStep (0.00f, 0.12f, p);
+    const float inL2 = 0.84f + 0.16f * smoothStep (0.00f, 0.14f, p);
+    const float inL3 = 0.92f + 0.08f * smoothStep (0.00f, 0.15f, p);
+    const float inL4 = 0.74f + 0.26f * smoothStep (0.02f, 0.15f, p);
 
-    const float outL3 = 1.0f - smoothStep (0.80f, 0.87f, p);
-    const float outL4 = 1.0f - smoothStep (0.84f, 0.91f, p);
-    const float outL2 = 1.0f - smoothStep (0.89f, 0.95f, p);
-    const float outL1 = 1.0f - smoothStep (0.93f, 0.995f, p);
+    const float outL3 = 1.0f - 0.55f * smoothStep (0.82f, 0.96f, p);
+    const float outL4 = 1.0f - 0.65f * smoothStep (0.84f, 0.96f, p);
+    const float outL2 = 1.0f - 0.45f * smoothStep (0.88f, 0.98f, p);
+    const float outL1 = 1.0f - 0.35f * smoothStep (0.92f, 1.00f, p);
 
     outLayerGates = {{ inL1 * outL1, inL2 * outL2, inL3 * outL3, inL4 * outL4 }};
 
     if (p < 0.15f) {
         outStage = ArcStage::Intro;
-        return 0.20f + 0.40f * (p / 0.15f);
+        return 0.72f + 0.18f * (p / 0.15f);
     }
     if (p < 0.45f) {
         outStage = ArcStage::Bloom;
         const float u = (p - 0.15f) / 0.30f;
-        return 0.60f + 0.40f * smoothStep (0.0f, 1.0f, u);
+        return 0.90f + 0.10f * smoothStep (0.0f, 1.0f, u);
     }
     if (p < 0.80f) {
         outStage = ArcStage::Drift;
         const float u = (p - 0.45f) / 0.35f;
-        return 0.85f + 0.10f * std::sin (u * static_cast<float> (kTwoPi) * 1.5f);
+        return 0.88f + 0.10f * std::sin (u * static_cast<float> (kTwoPi) * 1.5f);
     }
     outStage = ArcStage::Decay;
     const float u = (p - 0.80f) / 0.20f;
-    outTapeAgeBonus = 0.20f * u;
-    return 0.15f + 0.70f * std::exp (-3.2f * u);
+    outTapeAgeBonus = 0.22f * u;
+    return 0.45f + 0.43f * std::exp (-2.4f * u);
 }
 
 void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& outPartMidi,
@@ -825,7 +1009,6 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
 
     const double blockDurSec = static_cast<double> (numSamples) / sr;
 
-    // Pass live keyboard input cleanly to Layer 3 (Voice/Motif) so the user can always improvise over the ambient world!
     for (const auto meta : incomingHostMidi) {
         const auto msg = meta.getMessage();
         const int ch = msg.getChannel();
@@ -860,24 +1043,21 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
         || lastMood != static_cast<int> (params.mood)
         || lastRootPc != mod12 (params.rootPc))
     {
-        rebuildPitchPool (params);
+        rebuildHarmony (params);
+        nextChordSec = clockSec + chordDurationForProfile (params.profile, params.drift);
     }
 
     uint16_t mask = 0;
-    for (int i = 0; i < pitchPoolSize; ++i)
-        mask |= static_cast<uint16_t> (1u << mod12 (pitchPool[static_cast<size_t> (i)]));
+    for (int i = 0; i < activeChordSize; ++i)
+        mask |= static_cast<uint16_t> (1u << mod12 (activeChord[static_cast<size_t> (i)]));
     telemetry.pitchPoolMask.store (mask, std::memory_order_relaxed);
 
     // 1. Advance Piece Arc & 2D Spatial Orbit
     const double arcDurSec = std::clamp (static_cast<double> (params.arcMinutes), 1.0, 60.0) * 60.0;
     if (running) {
         arcElapsedSec += blockDurSec;
-        if (arcElapsedSec >= arcDurSec) {
-            if (params.arcMode == ArcMode::AutoArc)
-                arcElapsedSec -= arcDurSec; // Loop cleanly after Decay finishes
-            else
-                arcElapsedSec = std::fmod (arcElapsedSec, arcDurSec);
-        }
+        if (arcElapsedSec >= arcDurSec)
+            arcElapsedSec = std::fmod (arcElapsedSec, arcDurSec);
     }
 
     const double arcP = (params.arcMode == ArcMode::Manual)
@@ -892,7 +1072,6 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
     float ox = 0.5f, oy = 0.5f;
     updateOrbit (running ? blockDurSec : 0.0, params, ox, oy);
 
-    // Exact Section 4 bilinear corner weights: w1=(1-x)(1-y), w2=x(1-y), w3=(1-x)y, w4=xy; gain = sqrt(w)
     const std::array<float, 4> w {{
         (1.0f - ox) * (1.0f - oy),
         ox * (1.0f - oy),
@@ -901,8 +1080,7 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
     }};
     const float od = std::clamp (params.orbitDepth, 0.0f, 1.0f);
     for (size_t i = 0; i < 4; ++i) {
-        // Normalize sqrt(w) around ~0.5 -> unity at center so orbit blends without losing loudness!
-        const float cornerGain = std::min (1.15f, std::sqrt (std::max (0.0f, w[i])) * 1.48f);
+        const float cornerGain = std::clamp (0.38f + std::sqrt (std::max (0.0f, w[i])) * 1.15f, 0.38f, 1.18f);
         const float blended = (1.0f - od) * 1.0f + od * cornerGain;
         outLayerMixGain[i] = blended * arcLayerGates[i];
         telemetry.cornerGain[i].store (cornerGain, std::memory_order_relaxed);
@@ -922,37 +1100,34 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
     const double blockStart = clockSec;
     const double blockEnd   = clockSec + blockDurSec;
 
-    // 2. Expire finished active notes cleanly
+    // 2. Advance the living harmonic chord progression!
+    if (blockEnd >= nextChordSec)
+        advanceChordProgression (blockEnd, params);
+
+    // 3. Expire finished active notes cleanly
     for (auto& a : activeNotes) {
         if (a.active && a.offTimeSec <= blockStart)
             a.active = false;
     }
 
-    // 3. Tick each of the 4 layers (a silent corner still keeps running per Section 4!)
+    // 4. Tick each of the 4 layers
     for (int l = 0; l < 4; ++l) {
         if (! params.layerEnabled[static_cast<size_t> (l)])
             continue;
         if (blockEnd >= nextLayerSec[static_cast<size_t> (l)]) {
             const double triggerT = std::max (blockStart, nextLayerSec[static_cast<size_t> (l)]);
-            const int prevL4Cycles = layerCycleCount[3];
             switch (params.profile) {
                 case AmbientProfile::Eno:     tickEnoLayer     (l, triggerT, arcA, params); break;
                 case AmbientProfile::Kankyo:  tickKankyoLayer  (l, triggerT, arcA, params); break;
                 case AmbientProfile::Budd:    tickBuddLayer    (l, triggerT, arcA, params); break;
                 case AmbientProfile::Radigue: tickRadigueLayer (l, triggerT, arcA, params); break;
             }
-            // Pool mutation ONLY during Drift phase (Section 4)
-            if (l == 3 && stage == ArcStage::Drift && layerCycleCount[3] != prevL4Cycles
-                && (layerCycleCount[3] % 4) == 0)
-            {
-                mutatePitchPool (params);
-            }
         }
     }
 
     tickBreathingCCs (blockStart, arcA, params);
 
-    // 4. Flush all scheduled events falling within [blockStart, blockEnd)
+    // 5. Flush all scheduled events falling within [blockStart, blockEnd)
     for (auto& e : pending) {
         if (! e.used || e.timeSec >= blockEnd)
             continue;
@@ -964,7 +1139,6 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
         const int l = std::clamp (e.layer, 0, 3);
         outPartMidi[static_cast<size_t> (l)].addEvent (msg, sampleOffset);
 
-        // Track active notes & live canvas note-ring sparks
         const uint8_t type = e.status & 0xF0u;
         if (type == 0x90u && e.d2 > 0) {
             telemetry.lastNote[static_cast<size_t> (l)].store (static_cast<int> (e.d1), std::memory_order_relaxed);
@@ -975,7 +1149,7 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
                     a.active = true;
                     a.layer = l;
                     a.note = static_cast<int> (e.d1);
-                    a.offTimeSec = e.timeSec + 8.0; // Conservative upper bound until note-off
+                    a.offTimeSec = e.timeSec + 6.0;
                     break;
                 }
             }
@@ -988,7 +1162,6 @@ void AmbientGenerativeEngine::processBlock (std::array<juce::MidiBuffer, 4>& out
             }
         }
 
-        // Mirror to rolling 4-track MIDI capture + live CoreMIDI virtual ports
         aether::CapturedMidiEvent cap;
         cap.timestampSec = e.timeSec;
         cap.agentIndex   = static_cast<uint8_t> (l);
